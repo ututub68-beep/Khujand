@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Худжанд — древний город на Шёлковом пути</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --bg: #0d1b2a;
+      --bg-light: #1b263b;
+      --gold: #d4a373;
+      --gold-light: #e9c46a;
+      --sand: #f4f1de;
+      --text: #e0e1dd;
+      --muted: #a8b2c1;
+    }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* ---------- HERO ---------- */
+    .hero {
+      position: relative;
+      min-height: 92vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      background:
+        linear-gradient(160deg, rgba(13,27,42,.88) 0%, rgba(13,27,42,.55) 45%, rgba(13,27,42,.92) 100%),
+        url('https://commons.wikimedia.org/wiki/Special:FilePath/View_to_Khujand.JPG?width=1600') center/cover no-repeat;
+      padding: 4rem 1.5rem 6rem;
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 120px;
+      background: linear-gradient(to top, var(--bg), transparent);
+    }
+
+    .hero-content { position: relative; z-index: 2; max-width: 860px; }
+
+    .hero-kicker {
+      display: inline-block;
+      font-size: .8rem;
+      letter-spacing: .35em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      border: 1px solid rgba(212,163,115,.45);
+      padding: .45rem 1.2rem;
+      border-radius: 999px;
+      margin-bottom: 1.4rem;
+      backdrop-filter: blur(4px);
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3rem, 9vw, 6.5rem);
+      font-weight: 900;
+      line-height: 1.05;
+      background: linear-gradient(135deg, #fff 30%, var(--gold-light) 80%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 1rem;
+    }
+
+    .hero p {
+      font-size: clamp(1rem, 1.6vw, 1.2rem);
+      color: var(--muted);
+      max-width: 620px;
+      margin: 0 auto 2rem;
+    }
+
+    .hero-facts {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1rem;
+    }
+
+    .hero-fact {
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 14px;
+      padding: .7rem 1.3rem;
+      font-size: .85rem;
+      backdrop-filter: blur(6px);
+    }
+
+    .hero-fact strong { color: var(--gold-light); }
+
+    /* ---------- LAYOUT ---------- */
+    .container { max-width: 1180px; margin: 0 auto; padding: 0 1.5rem; }
+
+    section { padding: 5rem 0; }
+
+    .section-head { margin-bottom: 3rem; max-width: 700px; }
+
+    .section-label {
+      font-size: .75rem;
+      letter-spacing: .3em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 700;
+      margin-bottom: .6rem;
+    }
+
+    .section-head h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.9rem, 4vw, 3rem);
+      font-weight: 700;
+      line-height: 1.15;
+      color: #fff;
+    }
+
+    .section-head h2 span { color: var(--gold-light); }
+
+    .section-head p {
+      margin-top: .9rem;
+      color: var(--muted);
+      font-size: .98rem;
+    }
+
+    /* ---------- INTRO GRID ---------- */
+    .intro-grid {
+      display: grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .intro-text p { margin-bottom: 1rem; color: var(--muted); }
+    .intro-text p:first-of-type { color: var(--text); font-size: 1.05rem; }
+
+    .intro-image {
+      position: relative;
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 30px 60px -20px rgba(0,0,0,.6);
+    }
+
+    .intro-image img {
+      width: 100%;
+      height: 100%;
+      min-height: 340px;
+      object-fit: cover;
+      display: block;
+      transition: transform .7s ease;
+    }
+
+    .intro-image:hover img { transform: scale(1.06); }
+
+    .intro-image figcaption {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      padding: 1.2rem 1.4rem;
+      background: linear-gradient(to top, rgba(0,0,0,.8), transparent);
+      font-size: .78rem;
+      color: rgba(255,255,255,.75);
+    }
+
+    /* ---------- STATS ---------- */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+      margin-top: 3.5rem;
+    }
+
+    .stat-card {
+      background: linear-gradient(160deg, var(--bg-light), rgba(27,38,59,.4));
+      border: 1px solid rgba(255,255,255,.08);
+      border-radius: 18px;
+      padding: 1.6rem 1.3rem;
+      text-align: center;
+      transition: transform .35s ease, border-color .35s ease;
+    }
+
+    .stat-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(212,163,115,.5);
+    }
+
+    .stat-card .num {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.6rem, 3.5vw, 2.3rem);
+      font-weight: 900;
+      color: var(--gold-light);
+      line-height: 1.1;
+    }
+
+    .stat-card .label {
+      font-size: .78rem;
+      color: var(--muted);
+      margin-top: .35rem;
+      letter-spacing: .03em;
+    }
+
+    /* ---------- HISTORY ---------- */
+    .history { background: var(--bg-light); }
+
+    .timeline {
+      position: relative;
+      padding-left: 2rem;
+      margin-top: 1rem;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 7px;
+      top: 8px;
+      bottom: 8px;
+      width: 2px;
+      background: linear-gradient(to bottom, var(--gold), transparent);
+    }
+
+    .timeline-item {
+      position: relative;
+      padding: 0 0 2.2rem 1.5rem;
+    }
+
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -1.65rem;
+      top: 6px;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--bg-light);
+      border: 3px solid var(--gold);
+    }
+
+    .timeline-item h3 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: .4rem;
+    }
+
+    .timeline-item p { color: var(--muted); font-size: .92rem; }
+
+    /* ---------- ATTRACTIONS ---------- */
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.8rem;
+    }
+
+    .card {
+      background: var(--bg-light);
+      border-radius: 22px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,.07);
+      transition: transform .4s ease, box-shadow .4s ease;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 30px 50px -25px rgba(0,0,0,.7);
+    }
+
+    .card img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      display: block;
+      transition: transform .6s ease;
+    }
+
+    .card:hover img { transform: scale(1.05); }
+
+    .card-body { padding: 1.5rem; flex: 1; display: flex; flex-direction: column; }
+
+    .card-body h3 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: .6rem;
+    }
+
+    .card-body p { color: var(--muted); font-size: .9rem; flex: 1; }
+
+    .card-tag {
+      display: inline-block;
+      margin-top: 1rem;
+      font-size: .7rem;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--gold);
+      border: 1px solid rgba(212,163,115,.35);
+      padding: .3rem .8rem;
+      border-radius: 999px;
+      align-self: flex-start;
+    }
+
+    /* ---------- ECONOMY HIGHLIGHT ---------- */
+    .highlight {
+      background:
+        linear-gradient(135deg, rgba(13,27,42,.95), rgba(13,27,42,.7)),
+        url('https://commons.wikimedia.org/wiki/Special:FilePath/Sughd_FEZ_panorama.jpg?width=1400') center/cover fixed;
+      border-radius: 28px;
+      padding: 3.5rem;
+      border: 1px solid rgba(255,255,255,.1);
+    }
+
+    .highlight h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+      margin-bottom: 1.2rem;
+      color: #fff;
+    }
+
+    .highlight h2 span { color: var(--gold-light); }
+
+    .highlight p { color: var(--muted); margin-bottom: 1rem; }
+
+    .highlight-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+
+    .highlight-item {
+      background: rgba(255,255,255,.05);
+      border: 1px solid rgba(255,255,255,.1);
+      border-radius: 14px;
+      padding: 1.1rem 1.2rem;
+    }
+
+    .highlight-item strong {
+      display: block;
+      font-size: 1.25rem;
+      color: var(--gold-light);
+      font-family: 'Playfair Display', serif;
+    }
+
+    .highlight-item span { font-size: .8rem; color: var(--muted); }
+
+    /* ---------- GALLERY ---------- */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1rem;
+    }
+
+    .gallery-item {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      aspect-ratio: 4/3;
+      cursor: pointer;
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .6s ease, filter .6s ease;
+    }
+
+    .gallery-item:hover img { transform: scale(1.08); filter: brightness(.75); }
+
+    .gallery-item span {
+      position: absolute;
+      bottom: 0.8rem; left: 0.8rem;
+      font-size: .75rem;
+      color: rgba(255,255,255,.85);
+      background: rgba(0,0,0,.45);
+      padding: .25rem .7rem;
+      border-radius: 999px;
+      backdrop-filter: blur(4px);
+      opacity: 0;
+      transition: opacity .4s ease;
+    }
+
+    .gallery-item:hover span { opacity: 1; }
+
+    /* ---------- FOOTER ---------- */
+    footer {
+      background: #080f18;
+      padding: 3rem 0 2rem;
+      border-top: 1px solid rgba(255,255,255,.06);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 2rem;
+      margin-bottom: 2rem;
+    }
+
+    .footer-brand h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      color: var(--gold-light);
+      margin-bottom: .5rem;
+    }
+
+    .footer-brand p { color: var(--muted); font-size: .85rem; max-width: 320px; }
+
+    .footer-sources { font-size: .78rem; color: #6b7a8d; line-height: 1.9; }
+
+    .footer-sources a { color: #8fa3b8; text-decoration: none; }
+    .footer-sources a:hover { color: var(--gold-light); }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,.06);
+      padding-top: 1.5rem;
+      font-size: .75rem;
+      color: #4f5f70;
+      text-align: center;
+    }
+
+    /* ---------- RESPONSIVE ---------- */
+    @media (max-width: 860px) {
+      .intro-grid { grid-template-columns: 1fr; }
+      .stats { grid-template-columns: repeat(2, 1fr); }
+      .highlight { padding: 2rem 1.5rem; }
+    }
+
+    @media (max-width: 520px) {
+      section { padding: 3.5rem 0; }
+      .stats { grid-template-columns: 1fr 1fr; }
+      .hero-facts { flex-direction: column; align-items: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="hero-content">
+      <div class="hero-kicker">Таджикистан · Согдийская область</div>
+      <h1>Худжанд</h1>
+      <p>Один из древнейших городов Центральной Азии, крупнейший культурный и промышленный центр севера Таджикистана, город-перекрёсток Великого шёлкового пути.</p>
+      <div class="hero-facts">
+        <div class="hero-fact"><strong>2 500+</strong> лет истории</div>
+        <div class="hero-fact"><strong>≈ 200 тыс.</strong> жителей</div>
+        <div class="hero-fact"><strong>2-й</strong> город страны</div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- INTRO -->
+    <section class="container" id="about">
+      <div class="intro-grid">
+        <div class="intro-text">
+          <div class="section-label">О городе</div>
+          <h2 style="font-family:'Playfair Display',serif; font-size:clamp(1.8rem,4vw,2.6rem); color:#fff; line-height:1.2; margin-bottom:1rem;">Северные ворота <span style="color:var(--gold-light);">Таджикистана</span></h2>
+          <p>Худжанд расположен в живописной Ферганской долине, на берегах полноводной Сырдарьи, между горами Моголтау и отрогами Туркестанского хребта. Это второй по величине город страны и административный центр Согдийской области.</p>
+          <p>Благодаря выгодному географическому положению город веками оставался важным торговым узлом: через него проходили караваны из Китая в Самарканд, Бухару и далее на Ближний Восток. Сегодня Худжанд сочетает древнюю историю с динамичным развитием промышленности, образования и туризма.</p>
+          <p>В 2025–2026 годах город переживает масштабное обновление: реконструируются исторические объекты, строятся спортивные комплексы, парки и социальная инфраструктура. Худжанд готовится достойно встретить 35-летие Государственной независимости Таджикистана.</p>
+        </div>
+        <figure class="intro-image">
+          <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Khujand_street.jpg?width=800" alt="Улица Худжанда">
+          <figcaption>Городская улица Худжанда · Wikimedia Commons</figcaption>
+        </figure>
+      </div>
+
+      <div class="stats">
+        <div class="stat-card">
+          <div class="num">≈ 200 000</div>
+          <div class="label">человек — население города</div>
+        </div>
+        <div class="stat-card">
+          <div class="num">2 500+</div>
+          <div class="label">лет со дня основания</div>
+        </div>
+        <div class="stat-card">
+          <div class="num">300+</div>
+          <div class="label">промышленных предприятий</div>
+        </div>
+        <div class="stat-card">
+          <div class="num">1 млрд</div>
+          <div class="label">сомони — бюджет города (2025)</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HISTORY -->
+    <section class="history" id="history">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-label">История</div>
+          <h2>От Александрии Эсхаты <span>до наших дней</span></h2>
+          <p>Худжанд пережил империи Ахеменидов и Александра Македонского, арабское завоевание, монгольское нашествие и советский период — и каждый раз возрождался.</p>
+        </div>
+
+        <div class="timeline">
+          <div class="timeline-item">
+            <h3>IV век до н. э. — Александрия Эсхата</h3>
+            <p>По преданию, город основан как крепость Александром Македонским в 329–328 гг. до н. э. и назван Александрией Эсхатой — «Дальней Александрией».</p>
+          </div>
+          <div class="timeline-item">
+            <h3>VI–VIII века — расцвет и арабское завоевание</h3>
+            <p>Город становится крупным центром на Шёлковом пути. В 721–722 гг. его захватывают войска Халифата. Название «Худжанд» впервые встречается у историка аль-Белазури.</p>
+          </div>
+          <div class="timeline-item">
+            <h3>1220 год — монгольское нашествие</h3>
+            <p>Худжанд был разграблен и разрушен монгольскими войсками, но постепенно восстановлен. Цитадель полностью отстроена лишь к концу XV века.</p>
+          </div>
+          <div class="timeline-item">
+            <h3>1866–1936 — в составе Российской империи и СССР</h3>
+            <p>После шестидневной осады город занят русскими войсками и включён в Туркестанскую область. В 1936–1991 гг. носил название Ленинабад, став крупным промышленным центром.</p>
+          </div>
+          <div class="timeline-item">
+            <h3>1991 — настоящее время</h3>
+            <p>После обретения независимости Таджикистана городу возвращено историческое имя. Сегодня Худжанд — второй по значению город страны, центр Согдийской области.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ATTRACTIONS -->
+    <section class="container" id="attractions">
+      <div class="section-head">
+        <div class="section-label">Достопримечательности</div>
+        <h2>Главные места <span>Худжанда</span></h2>
+        <p>Древняя крепость, шумный базар и тихие парки — каждая точка города рассказывает свою историю.</p>
+      </div>
+
+      <div class="cards">
+        <article class="card">
+          <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Ворота_Ходжента.jpg?width=700" alt="Худжандская крепость">
+          <div class="card-body">
+            <h3>Худжандская крепость (Калъаи Худжанд)</h3>
+            <p>Остатки древней цитадели VI–V вв. до н. э. После масштабной реставрации, завершённой в 2024–2025 годах, комплекс воссоздан в средневековом облике: купола, смотровые башни, ремесленные ряды и историко-краеведческий музей с почти 30 тыс. экспонатов.</p>
+            <span class="card-tag">Историко-культурный комплекс</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Panjshanbe_bazar_in_Khujand_%28Tajikistan%29.jpg?width=700" alt="Базар Панджшанбе">
+          <div class="card-body">
+            <h3>Базар Панджшанбе</h3>
+            <p>Один из крупнейших крытых рынков Центральной Азии, ведущий историю с древности. Здесь можно найти специи, сухофрукты, изделия ремесленников и попробовать настоящий таджикский плов. Название переводится как «четверг» — традиционный торговый день.</p>
+            <span class="card-tag">Торговля · Колорит</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Мечеть_шейха_Муслихиддина_1.jpg?width=700" alt="Мавзолей и мечеть шейха Муслихиддина">
+          <div class="card-body">
+            <h3>Мавзолей шейха Муслихиддина</h3>
+            <p>Архитектурный ансамбль XIV–XIX веков, посвящённый местному поэту и философу. Включает мавзолей, соборную мечеть и минарет, окружённые тихими дворами и садами.</p>
+            <span class="card-tag">Духовное наследие</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Khujand_Panjshanbe.jpg?width=700" alt="Парк Камоли Худжанди">
+          <div class="card-body">
+            <h3>Парк Камоли Худжанди</h3>
+            <p>Живописная зелёная зона на берегу Сырдарьи, названная в честь великого поэта. Фонтаны, скульптуры, прогулочные дорожки и канатная дорога через реку делают это место популярным у горожан и туристов.</p>
+            <span class="card-tag">Отдых · Природа</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ECONOMY / DEVELOPMENT -->
+    <section class="container" id="economy">
+      <div class="highlight">
+        <div class="section-label">Экономика и развитие</div>
+        <h2>Город <span>рекордов</span> и масштабных проектов</h2>
+        <p>Худжанд — один из крупнейших промышленных центров Таджикистана. В 2025 году бюджет города впервые достиг 1 млрд сомони, а промышленные предприятия выпустили продукцию на сумму более 2,1 млрд сомони. Особый импульс развитию придаёт подготовка к 35-летию независимости страны.</p>
+        <p>В рамках юбилейной программы в городе построено и реконструировано более 1 100 объектов: школы, больницы, спортивные комплексы, парки и жилые дома. В 2026 году открыт спортивный комплекс «Сугд-Арена» с футбольным полем на 3 000 мест и 11 залами для 14 видов спорта.</p>
+
+        <div class="highlight-grid">
+          <div class="highlight-item">
+            <strong>576,9 млн</strong>
+            <span>сомони — промышленное производство в I кв. 2026 г. (+130,8%)</span>
+          </div>
+          <div class="highlight-item">
+            <strong>1 173</strong>
+            <span>объекта построено и реконструировано к юбилею независимости</span>
+          </div>
+          <div class="highlight-item">
+            <strong>36,5 млн</strong>
+            <span>сомони прямых инвестиций привлечено в промышленность</span>
+          </div>
+          <div class="highlight-item">
+            <strong>125</strong>
+            <span>предприятий-экспортёров действует в городе</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CULTURE & SPORT -->
+    <section class="container" id="culture">
+      <div class="section-head">
+        <div class="section-label">Культура и спорт</div>
+        <h2>Город, который <span>смотрит в будущее</span></h2>
+        <p>Худжанд — образовательный и культурный центр севера Таджикистана. Здесь работают Худжандский государственный университет, театры, музеи и новые спортивные объекты.</p>
+      </div>
+
+      <div class="cards">
+        <article class="card">
+          <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Театр_им._К._Худжанди.JPG?width=700" alt="Театр имени Камоли Худжанди">
+          <div class="card-body">
+            <h3>Театр имени Камоли Худжанди</h3>
+            <p>Один из главных культурных центров города, названный в честь классика таджикской поэзии. Здесь проходят спектакли, концерты и фестивали.</p>
+            <span class="card-tag">Культура</span>
+          </div>
+        </article>
+        <article class="card">
+          <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Худжандский_государственный_университет.jpg?width=700" alt="Худжандский государственный университет">
+          <div class="card-body">
+            <h3>Худжандский государственный университет</h3>
+            <p>Крупнейшее высшее учебное заведение севера Таджикистана. В городе действуют 7 вузов и 5 колледжей, что делает Худжанд важным образовательным центром.</p>
+            <span class="card-tag">Образование</span>
+          </div>
+        </article>
+        <article class="card">
+          <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Сугд-Арена.jpg?width=700" alt="Спортивный комплекс Сугд-Арена" onerror="this.src='https://commons.wikimedia.org/wiki/Special:FilePath/Khujand_information_board.jpg?width=700'">
+          <div class="card-body">
+            <h3>«Сугд-Арена»</h3>
+            <p>Новый спортивный комплекс, открытый в марте 2026 года. Включает футбольное поле на 3 000 мест, 11 залов и возможности для 14 видов спорта — первый объект такого уровня в Согдийской области.</p>
+            <span class="card-tag">Спорт · 2026</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- GALLERY -->
+    <section class="container" id="gallery">
+      <div class="section-head">
+        <div class="section-label">Галерея</div>
+        <h2>Худжанд <span>в объективе</span></h2>
+        <p>Улицы, крепость, базар и панорамы города — фотографии из открытых источников.</p>
+      </div>
+
+      <div class="gallery-grid">
+        <div class="gallery-item">
+          <img src="https://commons.wikimedia.org/wiki/Special:FilePath/View_to_Khujand.JPG?width=700" alt="Панорама Худжанда">
+          <span>Панорама города</span>
+        </div>
+        <div class="gallery-item">
+          <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Ворота_Ходжента.jpg?width=700" alt="Ворота крепости">
+          <span>Худжандская крепость</span>
+        </div>
+        <div class="gallery-item">
+          <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Khujand_street.jpg?width=700" alt="Улица Худжанда">
+          <span>Городская улица</span>
+        </div>
+        <div class="gallery-item">
+          <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Panjshanbe_bazar_in_Khujand_%28Tajikistan%29.jpg?width=700" alt="Базар Панджшанбе">
+          <span>Базар Панджшанбе</span>
+        </div>
+        <div class="gallery-item">
+          <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Мечеть_шейха_Муслихиддина_1.jpg?width=700" alt="Мечеть шейха Муслихиддина">
+          <span>Мавзолей и мечеть</span>
+        </div>
+        <div class="gallery-item">
+          <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Khujand_information_board.jpg?width=700" alt="Информационная стела Худжанда">
+          <span>Городская стела</span>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <h3>Худжанд</h3>
+          <p>Древний город на Шёлковом пути, второй по величине город Таджикистана и административный центр Согдийской области.</p>
+        </div>
+        <div class="footer-sources">
+          <strong style="color:#8fa3b8;">Источники и фотографии:</strong><br>
+          НИАТ «Ховар» · Sputnik Таджикистан · «Народная газета» · Большая российская энциклопедия · Wikimedia Commons (CC BY-SA)<br>
+          Данные актуальны на 2025–2026 гг.
+        </div>
+      </div>
+      <div class="footer-bottom">
+        Информационный сайт о Худжанде · Создано с уважением к истории города
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
