@@ -1,491 +1,1350 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Худжанд — древний город на Шёлковом пути</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
-  <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    :root {
-      --bg: #0d1b2a; --bg-light: #1b263b; --gold: #d4a373; --gold-light: #e9c46a;
-      --text: #e0e1dd; --muted: #a8b2c1;
-    }
-    html { scroll-behavior: smooth; }
-    body { font-family: 'Montserrat', sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; overflow-x: hidden; }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Худжанд — древний город на Шёлковом пути</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  :root{
+    --bg:#0d1b2a;--bg-light:#1b263b;--bg-deep:#080f18;
+    --gold:#d4a373;--gold-light:#e9c46a;--teal:#2a9d8f;
+    --text:#e0e1dd;--muted:#a8b2c1;
+  }
+  html{scroll-behavior:smooth}
+  body{font-family:'Montserrat',sans-serif;background:var(--bg);color:var(--text);line-height:1.7;overflow-x:hidden}
 
-    /* Hero */
-    .hero {
-      position: relative; min-height: 92vh; display: flex; align-items: center; justify-content: center; text-align: center;
-      background: linear-gradient(160deg, rgba(13,27,42,.88) 0%, rgba(13,27,42,.55) 45%, rgba(13,27,42,.92) 100%),
-        url('https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/View_to_Khujand.JPG/1600px-View_to_Khujand.JPG') center/cover no-repeat;
-      padding: 4rem 1.5rem 6rem;
-    }
-    .hero::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 120px; background: linear-gradient(to top, var(--bg), transparent); }
-    .hero-content { position: relative; z-index: 2; max-width: 860px; }
-    .hero-kicker { display: inline-block; font-size: .8rem; letter-spacing: .35em; text-transform: uppercase; color: var(--gold-light); border: 1px solid rgba(212,163,115,.45); padding: .45rem 1.2rem; border-radius: 999px; margin-bottom: 1.4rem; backdrop-filter: blur(4px); }
-    .hero h1 { font-family: 'Playfair Display', serif; font-size: clamp(3rem, 9vw, 6.5rem); font-weight: 900; line-height: 1.05; background: linear-gradient(135deg, #fff 30%, var(--gold-light) 80%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 1rem; }
-    .hero p { font-size: clamp(1rem, 1.6vw, 1.2rem); color: var(--muted); max-width: 620px; margin: 0 auto 2rem; }
-    .hero-facts { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; }
-    .hero-fact { background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12); border-radius: 14px; padding: .7rem 1.3rem; font-size: .85rem; backdrop-filter: blur(6px); }
-    .hero-fact strong { color: var(--gold-light); }
+  /* NAV */
+  .nav{position:fixed;top:0;left:0;right:0;z-index:900;padding:1rem 1.5rem;background:rgba(8,15,24,.75);backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.06);transition:padding .3s ease}
+  .nav-inner{max-width:1180px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:1rem}
+  .nav-brand{font-family:'Playfair Display',serif;font-size:1.25rem;color:var(--gold-light);font-weight:900;letter-spacing:.05em}
+  .nav-links{display:flex;gap:1.4rem;flex-wrap:wrap}
+  .nav-links a{color:var(--muted);text-decoration:none;font-size:.82rem;font-weight:600;letter-spacing:.05em;transition:color .2s}
+  .nav-links a:hover{color:var(--gold-light)}
+  @media(max-width:720px){.nav-links{display:none}}
 
-    /* Layout */
-    .container { max-width: 1180px; margin: 0 auto; padding: 0 1.5rem; }
-    section { padding: 5rem 0; }
-    .section-head { margin-bottom: 3rem; max-width: 700px; }
-    .section-label { font-size: .75rem; letter-spacing: .3em; text-transform: uppercase; color: var(--gold); font-weight: 700; margin-bottom: .6rem; }
-    .section-head h2 { font-family: 'Playfair Display', serif; font-size: clamp(1.9rem, 4vw, 3rem); font-weight: 700; line-height: 1.15; color: #fff; }
-    .section-head h2 span { color: var(--gold-light); }
-    .section-head p { margin-top: .9rem; color: var(--muted); font-size: .98rem; }
+  /* HERO */
+  .hero{position:relative;min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:6rem 1.5rem 5rem;overflow:hidden}
+  .hero-bg{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+  .hero-bg svg{width:100%;height:100%;display:block}
+  .hero-overlay{position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,27,42,.55) 0%,rgba(13,27,42,.25) 40%,rgba(13,27,42,.95) 100%);z-index:1}
+  .hero-content{position:relative;z-index:2;max-width:860px}
+  .hero-kicker{display:inline-block;font-size:.75rem;letter-spacing:.35em;text-transform:uppercase;color:var(--gold-light);border:1px solid rgba(233,196,106,.4);padding:.45rem 1.2rem;border-radius:999px;margin-bottom:1.4rem;backdrop-filter:blur(4px)}
+  .hero h1{font-family:'Playfair Display',serif;font-size:clamp(3rem,10vw,7rem);font-weight:900;line-height:1;letter-spacing:-.02em;background:linear-gradient(135deg,#fff 20%,var(--gold-light) 70%,var(--gold) 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:1rem}
+  .hero p{font-size:clamp(1rem,1.6vw,1.15rem);color:var(--muted);max-width:620px;margin:0 auto 2rem}
+  .hero-facts{display:flex;flex-wrap:wrap;justify-content:center;gap:.8rem}
+  .hero-fact{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:.7rem 1.3rem;font-size:.82rem;backdrop-filter:blur(6px)}
+  .hero-fact strong{color:var(--gold-light)}
+  .hero-clock{margin-top:2rem;font-size:.85rem;color:var(--muted);letter-spacing:.05em}
+  .hero-clock strong{color:var(--gold-light);font-family:'Playfair Display',serif;font-size:1.1rem}
 
-    /* Intro & Stats */
-    .intro-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 3rem; align-items: center; }
-    .intro-text p { margin-bottom: 1rem; color: var(--muted); }
-    .intro-text p:first-of-type { color: var(--text); font-size: 1.05rem; }
-    .intro-image { position: relative; border-radius: 24px; overflow: hidden; box-shadow: 0 30px 60px -20px rgba(0,0,0,.6); }
-    .intro-image img { width: 100%; height: 100%; min-height: 340px; object-fit: cover; display: block; transition: transform .7s ease; }
-    .intro-image:hover img { transform: scale(1.06); }
-    .intro-image figcaption { position: absolute; bottom: 0; left: 0; right: 0; padding: 1.2rem 1.4rem; background: linear-gradient(to top, rgba(0,0,0,.8), transparent); font-size: .78rem; color: rgba(255,255,255,.75); }
-    .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-top: 3.5rem; }
-    .stat-card { background: linear-gradient(160deg, var(--bg-light), rgba(27,38,59,.4)); border: 1px solid rgba(255,255,255,.08); border-radius: 18px; padding: 1.6rem 1.3rem; text-align: center; transition: transform .35s ease, border-color .35s ease; }
-    .stat-card:hover { transform: translateY(-6px); border-color: rgba(212,163,115,.5); }
-    .stat-card .num { font-family: 'Playfair Display', serif; font-size: clamp(1.6rem, 3.5vw, 2.3rem); font-weight: 900; color: var(--gold-light); line-height: 1.1; }
-    .stat-card .label { font-size: .78rem; color: var(--muted); margin-top: .35rem; letter-spacing: .03em; }
+  /* LAYOUT */
+  .container{max-width:1180px;margin:0 auto;padding:0 1.5rem}
+  section{padding:5rem 0}
+  .section-head{margin-bottom:3rem;max-width:720px}
+  .section-label{font-size:.72rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);font-weight:700;margin-bottom:.6rem}
+  .section-head h2{font-family:'Playfair Display',serif;font-size:clamp(1.9rem,4vw,3rem);font-weight:700;line-height:1.15;color:#fff}
+  .section-head h2 span{color:var(--gold-light)}
+  .section-head p{margin-top:.9rem;color:var(--muted);font-size:.98rem}
 
-    /* History Timeline */
-    .history { background: var(--bg-light); }
-    .timeline { position: relative; padding-left: 2rem; margin-top: 1rem; }
-    .timeline::before { content: ''; position: absolute; left: 7px; top: 8px; bottom: 8px; width: 2px; background: linear-gradient(to bottom, var(--gold), transparent); }
-    .timeline-item { position: relative; padding: 0 0 2.2rem 1.5rem; }
-    .timeline-item::before { content: ''; position: absolute; left: -1.65rem; top: 6px; width: 14px; height: 14px; border-radius: 50%; background: var(--bg-light); border: 3px solid var(--gold); }
-    .timeline-item h3 { font-size: 1.05rem; font-weight: 700; color: #fff; margin-bottom: .4rem; }
-    .timeline-item p { color: var(--muted); font-size: .92rem; }
+  /* INTRO */
+  .intro-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:3rem;align-items:center}
+  .intro-text p{margin-bottom:1rem;color:var(--muted)}
+  .intro-text p:first-of-type{color:var(--text);font-size:1.05rem}
+  .intro-image{border-radius:24px;overflow:hidden;box-shadow:0 30px 60px -20px rgba(0,0,0,.6);position:relative}
+  .intro-image svg{width:100%;height:auto;display:block;transition:transform .8s ease}
+  .intro-image:hover svg{transform:scale(1.04)}
+  .intro-image figcaption{position:absolute;bottom:0;left:0;right:0;padding:1rem 1.2rem;background:linear-gradient(to top,rgba(0,0,0,.8),transparent);font-size:.75rem;color:rgba(255,255,255,.7)}
 
-    /* Facts */
-    .facts-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
-    .fact-card { background: var(--bg-light); border-radius: 20px; padding: 2rem; border: 1px solid rgba(255,255,255,.07); transition: transform .3s ease; }
-    .fact-card:hover { transform: translateY(-5px); }
-    .fact-card .fact-icon { font-size: 2rem; margin-bottom: 1rem; }
-    .fact-card h3 { font-size: 1.1rem; color: #fff; margin-bottom: .5rem; }
-    .fact-card p { color: var(--muted); font-size: .9rem; }
+  /* STATS */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-top:3.5rem}
+  .stat-card{background:linear-gradient(160deg,var(--bg-light),rgba(27,38,59,.4));border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:1.6rem 1.3rem;text-align:center;transition:transform .35s ease,border-color .35s ease}
+  .stat-card:hover{transform:translateY(-6px);border-color:rgba(212,163,115,.5)}
+  .stat-card .num{font-family:'Playfair Display',serif;font-size:clamp(1.6rem,3.5vw,2.3rem);font-weight:900;color:var(--gold-light);line-height:1.1}
+  .stat-card .label{font-size:.78rem;color:var(--muted);margin-top:.35rem}
 
-    /* Legends */
-    .legend-box { background: linear-gradient(135deg, rgba(212,163,115,.12), rgba(27,38,59,.6)); border-radius: 24px; padding: 2.5rem; border: 1px solid rgba(212,163,115,.2); }
-    .legend-box h3 { font-family: 'Playfair Display', serif; font-size: 1.5rem; color: var(--gold-light); margin-bottom: 1rem; }
-    .legend-box p { color: var(--muted); font-size: .95rem; margin-bottom: .8rem; }
+  /* HISTORY */
+  .history{background:var(--bg-light)}
+  .timeline{position:relative;padding-left:2rem;margin-top:1rem}
+  .timeline::before{content:'';position:absolute;left:7px;top:8px;bottom:8px;width:2px;background:linear-gradient(to bottom,var(--gold),transparent)}
+  .timeline-item{position:relative;padding:0 0 2.2rem 1.5rem}
+  .timeline-item::before{content:'';position:absolute;left:-1.65rem;top:8px;width:14px;height:14px;border-radius:50%;background:var(--bg-light);border:3px solid var(--gold)}
+  .timeline-item h3{font-size:1.05rem;font-weight:700;color:#fff;margin-bottom:.4rem}
+  .timeline-item p{color:var(--muted);font-size:.92rem}
 
-    /* Cuisine */
-    .cuisine-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem; }
-    .dish-card { background: var(--bg-light); border-radius: 18px; padding: 1.8rem; border: 1px solid rgba(255,255,255,.07); }
-    .dish-card h3 { color: #fff; font-size: 1.05rem; margin-bottom: .5rem; }
-    .dish-card p { color: var(--muted); font-size: .88rem; }
+  /* CARDS */
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.8rem}
+  .card{background:var(--bg-light);border-radius:22px;overflow:hidden;border:1px solid rgba(255,255,255,.07);transition:transform .4s ease,box-shadow .4s ease;display:flex;flex-direction:column}
+  .card:hover{transform:translateY(-8px);box-shadow:0 30px 50px -25px rgba(0,0,0,.7)}
+  .card-media{height:220px;overflow:hidden;position:relative}
+  .card-media svg{width:100%;height:100%;display:block;transition:transform .7s ease}
+  .card:hover .card-media svg{transform:scale(1.06)}
+  .card-body{padding:1.5rem;flex:1;display:flex;flex-direction:column}
+  .card-body h3{font-size:1.15rem;font-weight:700;color:#fff;margin-bottom:.6rem}
+  .card-body p{color:var(--muted);font-size:.9rem;flex:1}
+  .card-tag{display:inline-block;margin-top:1rem;font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);border:1px solid rgba(212,163,115,.35);padding:.3rem .8rem;border-radius:999px;align-self:flex-start}
+  .card-actions{margin-top:1rem;display:flex;gap:.6rem;flex-wrap:wrap}
+  .btn-details{background:var(--gold);color:#0d1b2a;border:none;padding:.6rem 1.3rem;border-radius:999px;font-weight:700;font-size:.8rem;cursor:pointer;transition:background .3s ease,transform .2s ease}
+  .btn-details:hover{background:var(--gold-light);transform:translateY(-2px)}
 
-    /* Cards (Attractions) */
-    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.8rem; }
-    .card { background: var(--bg-light); border-radius: 22px; overflow: hidden; border: 1px solid rgba(255,255,255,.07); transition: transform .4s ease, box-shadow .4s ease; display: flex; flex-direction: column; }
-    .card:hover { transform: translateY(-8px); box-shadow: 0 30px 50px -25px rgba(0,0,0,.7); }
-    .card img { width: 100%; height: 220px; object-fit: cover; display: block; transition: transform .6s ease; }
-    .card:hover img { transform: scale(1.05); }
-    .card-body { padding: 1.5rem; flex: 1; display: flex; flex-direction: column; }
-    .card-body h3 { font-size: 1.2rem; font-weight: 700; color: #fff; margin-bottom: .6rem; }
-    .card-body p { color: var(--muted); font-size: .9rem; flex: 1; }
-    .card-actions { margin-top: 1rem; display: flex; gap: .6rem; flex-wrap: wrap; }
-    .card-tag { display: inline-block; margin-top: 1rem; font-size: .7rem; letter-spacing: .08em; text-transform: uppercase; color: var(--gold); border: 1px solid rgba(212,163,115,.35); padding: .3rem .8rem; border-radius: 999px; align-self: flex-start; }
-    .btn-details { background: var(--gold); color: #0d1b2a; border: none; padding: .55rem 1.2rem; border-radius: 999px; font-weight: 700; font-size: .8rem; cursor: pointer; transition: background .3s ease; }
-    .btn-details:hover { background: var(--gold-light); }
+  /* FACTS */
+  .facts-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem}
+  .fact-card{background:var(--bg-light);border-radius:20px;padding:2rem;border:1px solid rgba(255,255,255,.07);transition:transform .3s ease,border-color .3s ease}
+  .fact-card:hover{transform:translateY(-5px);border-color:rgba(212,163,115,.3)}
+  .fact-card .fact-icon{font-size:2rem;margin-bottom:1rem;display:block}
+  .fact-card h3{font-size:1.05rem;color:#fff;margin-bottom:.5rem}
+  .fact-card p{color:var(--muted);font-size:.9rem}
 
-    /* Highlight & Gallery */
-    .highlight { background: linear-gradient(135deg, rgba(13,27,42,.95), rgba(13,27,42,.7)), url('https://upload.wikimedia.org/wikipedia/commons/thumb/8/8a/Sughd_FEZ_panorama.jpg/1400px-Sughd_FEZ_panorama.jpg') center/cover fixed; border-radius: 28px; padding: 3.5rem; border: 1px solid rgba(255,255,255,.1); }
-    .highlight h2 { font-family: 'Playfair Display', serif; font-size: clamp(1.8rem, 3.5vw, 2.6rem); margin-bottom: 1.2rem; color: #fff; }
-    .highlight h2 span { color: var(--gold-light); }
-    .highlight p { color: var(--muted); margin-bottom: 1rem; }
-    .highlight-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem; margin-top: 2rem; }
-    .highlight-item { background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.1); border-radius: 14px; padding: 1.1rem 1.2rem; }
-    .highlight-item strong { display: block; font-size: 1.25rem; color: var(--gold-light); font-family: 'Playfair Display', serif; }
-    .highlight-item span { font-size: .8rem; color: var(--muted); }
-    .gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; }
-    .gallery-item { position: relative; border-radius: 16px; overflow: hidden; aspect-ratio: 4/3; cursor: pointer; }
-    .gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease, filter .6s ease; }
-    .gallery-item:hover img { transform: scale(1.08); filter: brightness(.75); }
-    .gallery-item span { position: absolute; bottom: 0.8rem; left: 0.8rem; font-size: .75rem; color: rgba(255,255,255,.85); background: rgba(0,0,0,.45); padding: .25rem .7rem; border-radius: 999px; backdrop-filter: blur(4px); opacity: 0; transition: opacity .4s ease; }
-    .gallery-item:hover span { opacity: 1; }
+  /* LEGENDS */
+  .legend-box{background:linear-gradient(135deg,rgba(212,163,115,.1),rgba(27,38,59,.6));border-radius:24px;padding:2.5rem;border:1px solid rgba(212,163,115,.2)}
+  .legend-box h3{font-family:'Playfair Display',serif;font-size:1.4rem;color:var(--gold-light);margin-bottom:.8rem;margin-top:1.5rem}
+  .legend-box h3:first-child{margin-top:0}
+  .legend-box p{color:var(--muted);font-size:.95rem;margin-bottom:.8rem}
 
-    /* Modal */
-    .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.75); backdrop-filter: blur(6px); z-index: 1000; align-items: center; justify-content: center; padding: 1.5rem; }
-    .modal-overlay.active { display: flex; }
-    .modal { background: var(--bg-light); border-radius: 24px; max-width: 640px; width: 100%; max-height: 90vh; overflow-y: auto; padding: 2rem; position: relative; border: 1px solid rgba(255,255,255,.1); animation: fadeIn .3s ease; }
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
-    .modal-close { position: absolute; top: 1rem; right: 1.2rem; background: none; border: none; color: var(--muted); font-size: 1.8rem; cursor: pointer; line-height: 1; }
-    .modal-close:hover { color: #fff; }
-    .modal h3 { font-family: 'Playfair Display', serif; font-size: 1.8rem; color: #fff; margin-bottom: 1rem; }
-    .modal p { color: var(--muted); margin-bottom: 1rem; font-size: .95rem; }
-    .modal-info { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; margin: 1.2rem 0; }
-    .modal-info div { background: rgba(255,255,255,.05); padding: .8rem 1rem; border-radius: 12px; font-size: .85rem; }
-    .modal-info strong { color: var(--gold-light); display: block; margin-bottom: .2rem; }
-    .modal-actions { display: flex; gap: .8rem; flex-wrap: wrap; margin-top: 1.5rem; }
-    .btn-map, .btn-site { display: inline-flex; align-items: center; gap: .4rem; padding: .7rem 1.4rem; border-radius: 999px; font-weight: 700; font-size: .85rem; text-decoration: none; transition: transform .2s ease; }
-    .btn-map { background: #e9c46a; color: #0d1b2a; }
-    .btn-site { background: transparent; border: 1px solid var(--gold); color: var(--gold-light); }
-    .btn-map:hover, .btn-site:hover { transform: translateY(-2px); }
+  /* CUISINE */
+  .cuisine-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1.5rem}
+  .dish-card{background:var(--bg-light);border-radius:18px;overflow:hidden;border:1px solid rgba(255,255,255,.07);transition:transform .3s ease}
+  .dish-card:hover{transform:translateY(-5px)}
+  .dish-card .dish-media{height:160px;overflow:hidden}
+  .dish-card .dish-media svg{width:100%;height:100%;display:block}
+  .dish-card .dish-body{padding:1.3rem 1.4rem}
+  .dish-card h3{color:#fff;font-size:1.05rem;margin-bottom:.4rem}
+  .dish-card p{color:var(--muted);font-size:.85rem}
 
-    /* Footer */
-    footer { background: #080f18; padding: 3rem 0 2rem; border-top: 1px solid rgba(255,255,255,.06); }
-    .footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2rem; margin-bottom: 2rem; }
-    .footer-brand h3 { font-family: 'Playfair Display', serif; font-size: 1.6rem; color: var(--gold-light); margin-bottom: .5rem; }
-    .footer-brand p { color: var(--muted); font-size: .85rem; max-width: 320px; }
-    .footer-sources { font-size: .78rem; color: #6b7a8d; line-height: 1.9; }
-    .footer-sources a { color: #8fa3b8; text-decoration: none; }
-    .footer-sources a:hover { color: var(--gold-light); }
-    .footer-bottom { border-top: 1px solid rgba(255,255,255,.06); padding-top: 1.5rem; font-size: .75rem; color: #4f5f70; text-align: center; }
+  /* HIGHLIGHT */
+  .highlight{background:linear-gradient(135deg,rgba(13,27,42,.95),rgba(27,38,59,.9));border-radius:28px;padding:3.5rem;border:1px solid rgba(255,255,255,.1);position:relative;overflow:hidden}
+  .highlight h2{font-family:'Playfair Display',serif;font-size:clamp(1.8rem,3.5vw,2.6rem);margin-bottom:1.2rem;color:#fff}
+  .highlight h2 span{color:var(--gold-light)}
+  .highlight p{color:var(--muted);margin-bottom:1rem}
+  .highlight-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1rem;margin-top:2rem}
+  .highlight-item{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:1.1rem 1.2rem}
+  .highlight-item strong{display:block;font-size:1.25rem;color:var(--gold-light);font-family:'Playfair Display',serif}
+  .highlight-item span{font-size:.8rem;color:var(--muted)}
 
-    /* Back to top */
-    .back-to-top { position: fixed; bottom: 2rem; right: 2rem; background: var(--gold); color: #0d1b2a; border: none; width: 48px; height: 48px; border-radius: 50%; font-size: 1.4rem; cursor: pointer; display: none; align-items: center; justify-content: center; z-index: 500; transition: background .3s ease; }
-    .back-to-top:hover { background: var(--gold-light); }
-    .back-to-top.visible { display: flex; }
+  /* GALLERY */
+  .gallery-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem}
+  .gallery-item{position:relative;border-radius:16px;overflow:hidden;aspect-ratio:4/3;cursor:pointer}
+  .gallery-item svg{width:100%;height:100%;display:block;transition:transform .6s ease,filter .6s ease}
+  .gallery-item:hover svg{transform:scale(1.08);filter:brightness(.75)}
+  .gallery-item span{position:absolute;bottom:.8rem;left:.8rem;font-size:.75rem;color:rgba(255,255,255,.9);background:rgba(0,0,0,.5);padding:.25rem .7rem;border-radius:999px;backdrop-filter:blur(4px);opacity:0;transition:opacity .4s ease}
+  .gallery-item:hover span{opacity:1}
 
-    @media (max-width: 860px) {
-      .intro-grid { grid-template-columns: 1fr; }
-      .stats { grid-template-columns: repeat(2, 1fr); }
-      .highlight { padding: 2rem 1.5rem; }
-      .modal-info { grid-template-columns: 1fr; }
-    }
-    @media (max-width: 520px) {
-      section { padding: 3.5rem 0; }
-      .stats { grid-template-columns: 1fr 1fr; }
-      .hero-facts { flex-direction: column; align-items: center; }
-    }
-  </style>
+  /* FOOTER */
+  footer{background:var(--bg-deep);padding:3rem 0 2rem;border-top:1px solid rgba(255,255,255,.06)}
+  .footer-inner{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2rem;margin-bottom:2rem}
+  .footer-brand h3{font-family:'Playfair Display',serif;font-size:1.6rem;color:var(--gold-light);margin-bottom:.5rem}
+  .footer-brand p{color:var(--muted);font-size:.85rem;max-width:340px}
+  .footer-meta{font-size:.78rem;color:#6b7a8d;line-height:1.9;max-width:340px}
+  .footer-bottom{border-top:1px solid rgba(255,255,255,.06);padding-top:1.5rem;font-size:.75rem;color:#4f5f70;text-align:center}
+
+  /* BACK TO TOP */
+  .back-to-top{position:fixed;bottom:2rem;right:2rem;background:var(--gold);color:#0d1b2a;border:none;width:48px;height:48px;border-radius:50%;font-size:1.4rem;cursor:pointer;display:none;align-items:center;justify-content:center;z-index:500;transition:background .3s ease,transform .2s ease;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+  .back-to-top:hover{background:var(--gold-light);transform:translateY(-3px)}
+  .back-to-top.visible{display:flex}
+
+  /* MODAL */
+  .modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.8);backdrop-filter:blur(6px);z-index:1000;align-items:center;justify-content:center;padding:1.5rem}
+  .modal-overlay.active{display:flex}
+  .modal{background:var(--bg-light);border-radius:24px;max-width:640px;width:100%;max-height:90vh;overflow-y:auto;padding:2rem;position:relative;border:1px solid rgba(255,255,255,.1);animation:fadeIn .3s ease}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+  .modal-close{position:absolute;top:1rem;right:1.2rem;background:none;border:none;color:var(--muted);font-size:1.8rem;cursor:pointer;line-height:1}
+  .modal-close:hover{color:#fff}
+  .modal-media{border-radius:16px;overflow:hidden;margin-bottom:1.2rem;height:200px}
+  .modal-media svg{width:100%;height:100%;display:block}
+  .modal h3{font-family:'Playfair Display',serif;font-size:1.7rem;color:#fff;margin-bottom:.8rem}
+  .modal p{color:var(--muted);margin-bottom:1rem;font-size:.95rem}
+  .modal-info{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin:1.2rem 0}
+  .modal-info div{background:rgba(255,255,255,.05);padding:.8rem 1rem;border-radius:12px;font-size:.85rem;color:var(--text)}
+  .modal-info strong{color:var(--gold-light);display:block;margin-bottom:.2rem;font-size:.72rem;text-transform:uppercase;letter-spacing:.1em}
+  .modal-actions{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:1.5rem}
+  .btn-map{display:inline-flex;align-items:center;gap:.4rem;padding:.75rem 1.5rem;border-radius:999px;font-weight:700;font-size:.85rem;text-decoration:none;background:var(--gold-light);color:#0d1b2a;transition:transform .2s ease}
+  .btn-map:hover{transform:translateY(-2px);background:#f2d16b}
+
+  @media(max-width:860px){
+    .intro-grid{grid-template-columns:1fr}
+    .stats{grid-template-columns:repeat(2,1fr)}
+    .highlight{padding:2rem 1.5rem}
+    .modal-info{grid-template-columns:1fr}
+  }
+  @media(max-width:520px){
+    section{padding:3.5rem 0}
+    .hero-facts{flex-direction:column;align-items:center}
+    .back-to-top{bottom:1rem;right:1rem;width:42px;height:42px}
+  }
+</style>
 </head>
 <body>
 
-  <header class="hero">
-    <div class="hero-content">
-      <div class="hero-kicker">Таджикистан · Согдийская область</div>
-      <h1>Худжанд</h1>
-      <p>Один из древнейших городов Центральной Азии, крупнейший культурный и промышленный центр севера Таджикистана, город-перекрёсток Великого шёлкового пути.</p>
-      <div class="hero-facts">
-        <div class="hero-fact"><strong>2 500+</strong> лет истории</div>
-        <div class="hero-fact"><strong>≈ 200 тыс.</strong> жителей</div>
-        <div class="hero-fact"><strong>2-й</strong> город страны</div>
-      </div>
-    </div>
-  </header>
-
-  <main>
-    <!-- О городе -->
-    <section class="container" id="about">
-      <div class="intro-grid">
-        <div class="intro-text">
-          <div class="section-label">О городе</div>
-          <h2 style="font-family:'Playfair Display',serif; font-size:clamp(1.8rem,4vw,2.6rem); color:#fff; line-height:1.2; margin-bottom:1rem;">Северные ворота <span style="color:var(--gold-light);">Таджикистана</span></h2>
-          <p>Худжанд расположен в живописной Ферганской долине, на берегах полноводной Сырдарьи, между горами Моголтау и отрогами Туркестанского хребта. Это второй по величине город страны и административный центр Согдийской области.</p>
-          <p>Благодаря выгодному географическому положению город веками оставался важным торговым узлом: через него проходили караваны из Китая в Самарканд, Бухару и далее на Ближний Восток. Сегодня Худжанд сочетает древнюю историю с динамичным развитием промышленности, образования и туризма.</p>
-          <p>В 2025–2026 годах город переживает масштабное обновление: реконструируются исторические объекты, строятся спортивные комплексы, парки и социальная инфраструктура[reference:4].</p>
-        </div>
-        <figure class="intro-image">
-          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/1e/Khujand_street.jpg/800px-Khujand_street.jpg" alt="Улица Худжанда" onerror="this.src='https://via.placeholder.com/800x600/1b263b/d4a373?text=Худжанд'">
-          <figcaption>Городская улица Худжанда · Wikimedia Commons</figcaption>
-        </figure>
-      </div>
-      <div class="stats">
-        <div class="stat-card"><div class="num">≈ 200 000</div><div class="label">человек — население города[reference:5]</div></div>
-        <div class="stat-card"><div class="num">2 500+</div><div class="label">лет со дня основания[reference:6]</div></div>
-        <div class="stat-card"><div class="num">7</div><div class="label">вузов и 5 колледжей[reference:7]</div></div>
-        <div class="stat-card"><div class="num">1 млрд</div><div class="label">сомони — бюджет города (2025)</div></div>
-      </div>
-    </section>
-
-    <!-- Интересные факты -->
-    <section class="container" id="facts">
-      <div class="section-head">
-        <div class="section-label">Интересные факты</div>
-        <h2>Худжанд <span>удивительный</span></h2>
-        <p>Несколько причин, почему этот город заслуживает внимания.</p>
-      </div>
-      <div class="facts-grid">
-        <div class="fact-card"><div class="fact-icon">🏛️</div><h3>Старше Самарканда и Бухары</h3><p>Худжанд существует более 2600 лет, что делает его одним из старейших городов Центральной Азии[reference:8].</p></div>
-        <div class="fact-card"><div class="fact-icon">📜</div><h3>Родина поэта Камола Худжанди</h3><p>Здесь родился и творил выдающийся средневековый поэт Камол Худжанди, в честь которого назван парк и театр[reference:9].</p></div>
-        <div class="fact-card"><div class="fact-icon">🕌</div><h3>Мечеть с редким минаретом</h3><p>Старый минарет при мечети — редкий пример аутентичного центральноазиатского зодчества с бирюзовым куполом[reference:10].</p></div>
-        <div class="fact-card"><div class="fact-icon">🎭</div><h3>«Малый Петергоф»</h3><p>Дворец Арбоб называют «Малым Петергофом», так как он был построен в 1950-х как копия памятника культуры в Ленинграде[reference:11].</p></div>
-        <div class="fact-card"><div class="fact-icon">🍚</div><h3>Плов — объект ЮНЕСКО</h3><p>Таджикский плов входит в список Всемирного культурного наследия ЮНЕСКО, и в Худжанде его готовят по десяткам рецептов[reference:12].</p></div>
-        <div class="fact-card"><div class="fact-icon">🚠</div><h3>Канатка через Сырдарью</h3><p>Канатная дорога соединяет два парка на разных берегах реки, открывая панорамные виды на город[reference:13].</p></div>
-      </div>
-    </section>
-
-    <!-- Легенды -->
-    <section class="container" id="legends">
-      <div class="section-head">
-        <div class="section-label">Легенды</div>
-        <h2>Предания <span>древнего города</span></h2>
-      </div>
-      <div class="legend-box">
-        <h3>🌳 Легенда о Тути Калон</h3>
-        <p>В Худжанде растёт дерево **Тути Калон** — «Великий тутовник», которому, по преданию, более 500 лет. Местные жители верят, что под его кроной захоронены предки, а само дерево хранит память поколений. О нём сложено множество легенд, и оно считается одним из старейших деревьев Таджикистана[reference:14].</p>
-        <h3 style="margin-top:1.5rem;">👑 Основание города</h3>
-        <p>Согласно древним преданиям, Худжанд был основан и управлялся легендарными иранскими героями из «Шахнаме» Фирдоуси и Авесты — Каюмарсом и Хушангом. Археологические находки подтверждают, что первые укрепления здесь появились ещё в VI–V веках до н. э.[reference:15].</p>
-      </div>
-    </section>
-
-    <!-- История -->
-    <section class="history" id="history">
-      <div class="container">
-        <div class="section-head">
-          <div class="section-label">История</div>
-          <h2>От Александрии Эсхаты <span>до наших дней</span></h2>
-          <p>Худжанд пережил империи Ахеменидов и Александра Македонского, арабское завоевание, монгольское нашествие и советский период — и каждый раз возрождался.</p>
-        </div>
-        <div class="timeline">
-          <div class="timeline-item"><h3>IV век до н. э. — Александрия Эсхата</h3><p>По преданию, город основан как крепость Александром Македонским в 329–328 гг. до н. э. и назван Александрией Эсхатой — «Дальней Александрией»[reference:17].</p></div>
-          <div class="timeline-item"><h3>VI–VIII века — расцвет и арабское завоевание</h3><p>Город становится крупным центром на Шёлковом пути. В 721–722 гг. его захватывают войска Халифата.</p></div>
-          <div class="timeline-item"><h3>1220 год — монгольское нашествие</h3><p>Худжанд был разграблен и разрушен монгольскими войсками, но постепенно восстановлен[reference:18].</p></div>
-          <div class="timeline-item"><h3>1866–1936 — в составе Российской империи и СССР</h3><p>После шестидневной осады город занят русскими войсками. В 1936–1991 гг. носил название Ленинабад[reference:19].</p></div>
-          <div class="timeline-item"><h3>1991 — настоящее время</h3><p>После обретения независимости Таджикистана городу возвращено историческое имя.</p></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Достопримечательности -->
-    <section class="container" id="attractions">
-      <div class="section-head">
-        <div class="section-label">Достопримечательности</div>
-        <h2>Главные места <span>Худжанда</span></h2>
-        <p>Нажмите «Подробнее», чтобы узнать часы работы, стоимость и построить маршрут.</p>
-      </div>
-      <div class="cards" id="places-grid"></div>
-    </section>
-
-    <!-- Кухня -->
-    <section class="container" id="cuisine">
-      <div class="section-head">
-        <div class="section-label">Кухня</div>
-        <h2>Что обязательно <span>попробовать</span></h2>
-        <p>Худжандская кухня — это сытные блюда, ароматные специи и вековые традиции.</p>
-      </div>
-      <div class="cuisine-grid">
-        <div class="dish-card"><h3>🍚 Плов (Ош)</h3><p>Главное блюдо таджикской кухни. В Худжанде его готовят с бараниной, морковью, луком и зирой. Существует до 200 вариантов рецепта[reference:20].</p></div>
-        <div class="dish-card"><h3>🥩 Каурдак</h3><p>Тушёная баранина с овощами и специями — сытное и ароматное блюдо, популярное в регионе.</p></div>
-        <div class="dish-card"><h3>🥟 Манты</h3><p>Крупные паровые пельмени с мясной начинкой. Подаются с соусом и свежей зеленью.</p></div>
-        <div class="dish-card"><h3>🍲 Суманак</h3><p>Традиционное блюдо Навруза, приготовляемое из проросшей пшеницы. В Худжанде на праздник устанавливают до 100 казанов[reference:23].</p></div>
-        <div class="dish-card"><h3>🍢 Шашлык</h3><p>Мясо, маринованное в гранатовом соке, — особый вкус, который стоит попробовать.</p></div>
-        <div class="dish-card"><h3>🥗 Ваджу</h3><p>Мясной соус с овощами, популярный в Согдийской области.</p></div>
-      </div>
-    </section>
-
-    <!-- Экономика -->
-    <section class="container" id="economy">
-      <div class="highlight">
-        <div class="section-label">Экономика и развитие</div>
-        <h2>Город <span>рекордов</span> и масштабных проектов</h2>
-        <p>Худжанд — один из крупнейших промышленных центров Таджикистана. В 2025 году бюджет города впервые достиг 1 млрд сомони. В 2026 году открыт спортивный комплекс «Сугд-Арена» с футбольным полем на 3 000 мест.</p>
-        <div class="highlight-grid">
-          <div class="highlight-item"><strong>576,9 млн</strong><span>сомони — промышленное производство в I кв. 2026 г.</span></div>
-          <div class="highlight-item"><strong>1 173</strong><span>объекта построено и реконструировано к юбилею независимости</span></div>
-          <div class="highlight-item"><strong>36,5 млн</strong><span>сомони прямых инвестиций привлечено</span></div>
-          <div class="highlight-item"><strong>125</strong><span>предприятий-экспортёров действует в городе</span></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Галерея -->
-    <section class="container" id="gallery">
-      <div class="section-head">
-        <div class="section-label">Галерея</div>
-        <h2>Худжанд <span>в объективе</span></h2>
-        <p>Улицы, крепость, базар и панорамы города — фотографии из открытых источников.</p>
-      </div>
-      <div class="gallery-grid">
-        <div class="gallery-item"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/View_to_Khujand.JPG/700px-View_to_Khujand.JPG" alt="Панорама Худжанда" onerror="this.src='https://via.placeholder.com/700x500/1b263b/d4a373?text=Худжанд'"><span>Панорама города</span></div>
-        <div class="gallery-item"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/1e/Khujand_street.jpg/700px-Khujand_street.jpg" alt="Улица Худжанда" onerror="this.src='https://via.placeholder.com/700x500/1b263b/d4a373?text=Улица'"><span>Городская улица</span></div>
-        <div class="gallery-item"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f9/Panjshanbe_bazar_in_Khujand_%28Tajikistan%29.jpg/700px-Panjshanbe_bazar_in_Khujand_%28Tajikistan%29.jpg" alt="Базар Панджшанбе" onerror="this.src='https://via.placeholder.com/700x500/1b263b/d4a373?text=Базар'"><span>Базар Панджшанбе</span></div>
-        <div class="gallery-item"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5a/Khujand_Fortress.jpg/700px-Khujand_Fortress.jpg" alt="Худжандская крепость" onerror="this.src='https://via.placeholder.com/700x500/1b263b/d4a373?text=Крепость'"><span>Худжандская крепость</span></div>
-      </div>
-    </section>
-
-    <!-- Практическая информация -->
-    <section class="container" id="practical">
-      <div class="section-head">
-        <div class="section-label">Практическая информация</div>
-        <h2>Планируем <span>поездку</span></h2>
-      </div>
-      <div class="facts-grid">
-        <div class="fact-card"><h3>✈️ Как добраться</h3><p>В Худжанде есть международный аэропорт. Также можно доехать на поезде или автомобиле из Душанбе и других городов.</p></div>
-        <div class="fact-card"><h3>🏨 Где остановиться</h3><p>В городе есть отели на любой бюджет — от недорогих гостевых домов до комфортабельных гостиниц в центре.</p></div>
-        <div class="fact-card"><h3>💰 Бюджет</h3><p>Таджикистан — доступное направление. Обед в кафе обойдётся в 30–50 сомони, билеты в музеи — от 10 до 100 сомони.</p></div>
-        <div class="fact-card"><h3>🌤️ Когда ехать</h3><p>Лучшее время для посещения — весна (апрель–май) и осень (сентябрь–октябрь), когда не слишком жарко.</p></div>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <div class="container">
-      <div class="footer-inner">
-        <div class="footer-brand"><h3>Худжанд</h3><p>Древний город на Шёлковом пути, второй по величине город Таджикистана и административный центр Согдийской области.</p></div>
-        <div class="footer-sources"><strong style="color:#8fa3b8;">Источники и фотографии:</strong><br>НИАТ «Ховар» · Sputnik Таджикистан · Wikimedia Commons (CC BY-SA) · Unsplash<br>Данные актуальны на 2025–2026 гг.</div>
-      </div>
-      <div class="footer-bottom">Информационный сайт о Худжанде · Создано с уважением к истории города</div>
-    </div>
-  </footer>
-
-  <button class="back-to-top" id="backToTop" aria-label="Наверх">↑</button>
-
-  <!-- Модальное окно -->
-  <div class="modal-overlay" id="modalOverlay">
-    <div class="modal" id="modalContent">
-      <button class="modal-close" id="modalClose">&times;</button>
-      <h3 id="modalTitle"></h3>
-      <p id="modalDesc"></p>
-      <div class="modal-info" id="modalInfo"></div>
-      <div class="modal-actions" id="modalActions"></div>
+<!-- НАВИГАЦИЯ -->
+<nav class="nav">
+  <div class="nav-inner">
+    <div class="nav-brand">ХУДЖАНД</div>
+    <div class="nav-links">
+      <a href="#about">О городе</a>
+      <a href="#history">История</a>
+      <a href="#attractions">Места</a>
+      <a href="#facts">Факты</a>
+      <a href="#cuisine">Кухня</a>
+      <a href="#gallery">Галерея</a>
+      <a href="#practical">Практика</a>
     </div>
   </div>
+</nav>
 
-  <script>
-    const places = [
-      {
-        id: 'fortress',
-        name: 'Худжандская крепость',
-        img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/5a/Khujand_Fortress.jpg/700px-Khujand_Fortress.jpg',
-        short: 'Остатки древней цитадели VI–V вв. до н. э. После реставрации комплекс воссоздан в средневековом облике: купола, смотровые башни, ремесленные ряды и историко-краеведческий музей на 30 тыс. экспонатов[reference:26].',
-        address: 'ул. Академиков Раджабовых, 53',
-        hours: 'Вт–Вс 09:00–22:00 (Пн — выходной)',
-        price: 'Иностранцы: 100 сомони (≈ $11)',
-        website: 'http://www.qalai-khujand.tj/',
-        maps: 'https://www.google.com/maps/search/?api=1&query=40.28505,69.61832',
-        tag: 'Историко-культурный комплекс'
-      },
-      {
-        id: 'bazaar',
-        name: 'Базар Панджшанбе',
-        img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/f/f9/Panjshanbe_bazar_in_Khujand_%28Tajikistan%29.jpg/700px-Panjshanbe_bazar_in_Khujand_%28Tajikistan%29.jpg',
-        short: 'Один из крупнейших крытых рынков Центральной Азии, ведущий историю с древности. Здесь можно найти специи, сухофрукты, изделия ремесленников и попробовать настоящий таджикский плов[reference:27].',
-        address: 'ул. Шарк, 3а',
-        hours: 'Ежедневно, круглосуточно',
-        price: 'Вход свободный',
-        website: null,
-        maps: 'https://www.google.com/maps/search/?api=1&query=40.27926,69.63315',
-        tag: 'Торговля · Колорит'
-      },
-      {
-        id: 'mausoleum',
-        name: 'Мавзолей шейха Муслихиддина',
-        img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/2/2e/Мечеть_шейха_Муслихиддина_1.jpg/700px-Мечеть_шейха_Муслихиддина_1.jpg',
-        short: 'Архитектурный ансамбль XIV–XIX веков, посвящённый суфийскому святому и поэту. Включает мавзолей, соборную мечеть и минарет[reference:28].',
-        address: 'ул. Шарк (Sharq Street)',
-        hours: 'Ежедневно, круглосуточно',
-        price: 'Вход свободный (пожертвования)',
-        website: null,
-        maps: 'https://www.google.com/maps/search/?api=1&query=40.27896,69.63094',
-        tag: 'Духовное наследие'
-      },
-      {
-        id: 'park',
-        name: 'Парк Камоли Худжанди',
-        img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/1/1e/Khujand_street.jpg/700px-Khujand_street.jpg',
-        short: 'Живописная зелёная зона на берегу Сырдарьи, названная в честь великого поэта. Фонтаны, скульптуры, прогулочные дорожки и канатная дорога через реку.',
-        address: 'ул. Набиева (Nabiyeva Street)',
-        hours: 'Ежедневно 05:00–22:00',
-        price: 'Вход свободный',
-        website: null,
-        maps: 'https://www.google.com/maps/search/?api=1&query=40.28757,69.61374',
-        tag: 'Отдых · Природа'
-      },
-      {
-        id: 'arbob',
-        name: 'Дворец Арбоб',
-        img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/9/9f/Arbob_Palace.jpg/700px-Arbob_Palace.jpg',
-        short: 'Величественное здание в стиле сталинского ампира, построенное в 1950-х годах. Бывшая штаб-квартира советского колхоза, а ныне — культурный центр и музей. Известен как «Малый Петергоф»[reference:29].',
-        address: 'Гафуровский район (за городом)',
-        hours: 'Ежедневно 09:00–18:00 (рекомендуется уточнять)',
-        price: 'Вход платный',
-        website: null,
-        maps: 'https://www.google.com/maps/search/?api=1&query=40.26916,69.69228',
-        tag: 'Архитектура · История'
-      },
-      {
-        id: 'somoni',
-        name: 'Памятник Исмаилу Самани',
-        img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/6/6e/Somoni_Monument%2C_Khujand%2C_Tajikistan.JPG/700px-Somoni_Monument%2C_Khujand%2C_Tajikistan.JPG',
-        short: 'Монумент в честь основателя династии Саманидов, расположенный в парке на берегу Сырдарьи. Отсюда открывается отличный вид на реку и город.',
-        address: 'Парк Сомони (площадь Дусти)',
-        hours: 'Круглосуточно',
-        price: 'Бесплатно',
-        website: null,
-        maps: 'https://www.google.com/maps/search/?api=1&query=Памятник+Исмаилу+Самани+Худжанд',
-        tag: 'Монумент · Панорама'
-      },
-      {
-        id: 'cablecar',
-        name: 'Канатная дорога',
-        img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/1/1e/Khujand_street.jpg/700px-Khujand_street.jpg',
-        short: 'Канатная дорога через Сырдарью соединяет парк Камоли Худжанди и парк Сомони. Идеальное место, чтобы полюбоваться закатом и панорамой города[reference:30].',
-        address: 'Станция в парке Камоли Худжанди',
-        hours: 'Пн–Пт 15:00–21:00, Сб–Вс 09:00–21:00',
-        price: '15 сомони (в одну сторону), 25 сомони (туда-обратно)',
-        website: null,
-        maps: 'https://www.google.com/maps/search/?api=1&query=40.28616,69.61844',
-        tag: 'Развлечение · Виды'
-      }
-    ];
+<!-- ГЕРОЙ -->
+<header class="hero">
+  <div class="hero-bg" aria-hidden="true">
+    <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="p_sky" x1="0" x2="0" y1="0" y2="1">
+          <stop offset="0" stop-color="#0d1b2a"/>
+          <stop offset=".45" stop-color="#3a2f4a"/>
+          <stop offset=".78" stop-color="#a15c3f"/>
+          <stop offset="1" stop-color="#e9c46a"/>
+        </linearGradient>
+        <radialGradient id="p_sun" cx=".5" cy=".5" r=".5">
+          <stop offset="0" stop-color="#fff2c2"/>
+          <stop offset=".35" stop-color="#ffd97a" stop-opacity=".9"/>
+          <stop offset="1" stop-color="#e9c46a" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <rect width="1600" height="900" fill="url(#p_sky)"/>
+      <circle cx="1180" cy="540" r="280" fill="url(#p_sun)"/>
+      <circle cx="1180" cy="540" r="68" fill="#fff2c2"/>
+      <path d="M0 660 L180 480 L340 590 L520 440 L720 610 L900 480 L1100 620 L1280 470 L1450 600 L1600 520 L1600 900 L0 900 Z" fill="#1e2b45" opacity=".9"/>
+      <path d="M0 750 L160 640 L320 720 L500 620 L680 740 L860 660 L1040 750 L1220 650 L1400 740 L1600 670 L1600 900 L0 900 Z" fill="#0d1b2a"/>
+      <path d="M0 820 Q400 780 800 820 T1600 810 L1600 900 L0 900 Z" fill="#0a1420"/>
+      <path d="M0 855 Q400 825 800 858 T1600 848 L1600 900 L0 900 Z" fill="#070f18"/>
+      <g fill="#050a10">
+        <rect x="120" y="720" width="230" height="90"/>
+        <rect x="150" y="690" width="28" height="30"/>
+        <rect x="200" y="690" width="28" height="30"/>
+        <rect x="250" y="690" width="28" height="30"/>
+        <rect x="300" y="690" width="28" height="30"/>
+        <path d="M470 790 Q470 740 515 740 Q560 740 560 790 Z"/>
+        <rect x="475" y="790" width="80" height="30"/>
+        <path d="M610 790 Q610 750 640 750 Q670 750 670 790 Z"/>
+        <rect x="615" y="790" width="50" height="30"/>
+        <rect x="710" y="620" width="22" height="190"/>
+        <path d="M699 620 L721 585 L743 620 Z"/>
+        <rect x="780" y="705" width="60" height="105"/>
+        <rect x="860" y="675" width="52" height="135"/>
+        <rect x="930" y="725" width="70" height="85"/>
+        <rect x="1015" y="695" width="55" height="115"/>
+        <rect x="1090" y="745" width="80" height="65"/>
+        <rect x="1190" y="715" width="60" height="95"/>
+        <rect x="1270" y="735" width="72" height="75"/>
+        <rect x="1360" y="695" width="52" height="115"/>
+        <rect x="1430" y="725" width="80" height="85"/>
+      </g>
+      <g fill="#e9c46a" opacity=".75">
+        <rect x="795" y="725" width="8" height="10"/><rect x="815" y="725" width="8" height="10"/>
+        <rect x="795" y="750" width="8" height="10"/><rect x="815" y="750" width="8" height="10"/>
+        <rect x="875" y="695" width="7" height="9"/><rect x="893" y="695" width="7" height="9"/>
+        <rect x="875" y="720" width="7" height="9"/><rect x="893" y="720" width="7" height="9"/>
+        <rect x="1030" y="715" width="7" height="9"/><rect x="1048" y="715" width="7" height="9"/>
+        <rect x="1030" y="740" width="7" height="9"/><rect x="1048" y="740" width="7" height="9"/>
+        <rect x="1375" y="715" width="7" height="9"/><rect x="1393" y="715" width="7" height="9"/>
+        <rect x="1375" y="740" width="7" height="9"/><rect x="1393" y="740" width="7" height="9"/>
+      </g>
+    </svg>
+  </div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-kicker">Таджикистан · Согдийская область</div>
+    <h1>Худжанд</h1>
+    <p>Один из древнейших городов Центральной Азии, крупнейший культурный и промышленный центр севера Таджикистана, перекрёсток Великого шёлкового пути.</p>
+    <div class="hero-facts">
+      <div class="hero-fact"><strong>2 500+</strong> лет истории</div>
+      <div class="hero-fact"><strong>≈ 200 тыс.</strong> жителей</div>
+      <div class="hero-fact"><strong>2-й</strong> город страны</div>
+    </div>
+    <div class="hero-clock" id="clock">Местное время: <strong>—</strong></div>
+  </div>
+</header>
 
-    const grid = document.getElementById('places-grid');
-    const overlay = document.getElementById('modalOverlay');
-    const modalTitle = document.getElementById('modalTitle');
-    const modalDesc = document.getElementById('modalDesc');
-    const modalInfo = document.getElementById('modalInfo');
-    const modalActions = document.getElementById('modalActions');
-    const modalClose = document.getElementById('modalClose');
+<main>
 
-    places.forEach(place => {
-      const card = document.createElement('article');
-      card.className = 'card';
-      card.innerHTML = `
-        <img src="${place.img}" alt="${place.name}" onerror="this.src='https://via.placeholder.com/700x400/1b263b/d4a373?text=${encodeURIComponent(place.name)}'">
-        <div class="card-body">
-          <h3>${place.name}</h3>
-          <p>${place.short}</p>
-          <span class="card-tag">${place.tag}</span>
-          <div class="card-actions">
-            <button class="btn-details" data-id="${place.id}">Подробнее</button>
-          </div>
-        </div>
-      `;
-      grid.appendChild(card);
-    });
+<!-- О ГОРОДЕ -->
+<section class="container" id="about">
+  <div class="intro-grid">
+    <div class="intro-text">
+      <div class="section-label">О городе</div>
+      <h2 style="font-family:'Playfair Display',serif;font-size:clamp(1.8rem,4vw,2.6rem);color:#fff;line-height:1.2;margin-bottom:1rem">Северные ворота <span style="color:var(--gold-light)">Таджикистана</span></h2>
+      <p>Худжанд расположен в живописной Ферганской долине, на берегах полноводной Сырдарьи, между горами Моголтау и отрогами Туркестанского хребта. Это второй по величине город страны и административный центр Согдийской области.</p>
+      <p>Благодаря выгодному географическому положению город веками оставался важным торговым узлом: через него проходили караваны из Китая в Самарканд, Бухару и далее на Ближний Восток. Сегодня Худжанд сочетает древнюю историю с динамичным развитием промышленности, образования и туризма.</p>
+      <p>В 2025–2026 годах город переживает масштабное обновление: реконструируются исторические объекты, строятся спортивные комплексы, парки и социальная инфраструктура.</p>
+    </div>
+    <figure class="intro-image">
+      <div id="intro-svg-slot"></div>
+      <figcaption>Панорама городской застройки · иллюстрация</figcaption>
+    </figure>
+  </div>
+  <div class="stats">
+    <div class="stat-card"><div class="num">≈ 200 000</div><div class="label">человек — население города</div></div>
+    <div class="stat-card"><div class="num">2 500+</div><div class="label">лет со дня основания</div></div>
+    <div class="stat-card"><div class="num">7</div><div class="label">вузов и 5 колледжей</div></div>
+    <div class="stat-card"><div class="num">1 млрд</div><div class="label">сомони — бюджет города (2025)</div></div>
+  </div>
+</section>
 
-    grid.addEventListener('click', (e) => {
-      if (e.target.classList.contains('btn-details')) {
-        const id = e.target.dataset.id;
-        const place = places.find(p => p.id === id);
-        if (!place) return;
-        modalTitle.textContent = place.name;
-        modalDesc.textContent = place.short;
-        modalInfo.innerHTML = `
-          <div><strong>Адрес</strong>${place.address}</div>
-          <div><strong>Часы работы</strong>${place.hours}</div>
-          <div><strong>Стоимость</strong>${place.price}</div>
-        `;
-        let actionsHTML = `<a href="${place.maps}" target="_blank" rel="noopener" class="btn-map">📍 Google Maps</a>`;
-        if (place.website) actionsHTML += `<a href="${place.website}" target="_blank" rel="noopener" class="btn-site">🌐 Официальный сайт</a>`;
-        modalActions.innerHTML = actionsHTML;
-        overlay.classList.add('active');
-      }
-    });
+<!-- ИСТОРИЯ -->
+<section class="history" id="history">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-label">История</div>
+      <h2>От Александрии Эсхаты <span>до наших дней</span></h2>
+      <p>Худжанд пережил империи Ахеменидов и Александра Македонского, арабское завоевание, монгольское нашествие и советский период — и каждый раз возрождался.</p>
+    </div>
+    <div class="timeline">
+      <div class="timeline-item"><h3>IV век до н. э. — Александрия Эсхата</h3><p>По преданию, город основан как крепость Александром Македонским в 329–328 гг. до н. э. и назван Александрией Эсхатой — «Дальней Александрией».</p></div>
+      <div class="timeline-item"><h3>VI–VIII века — расцвет и арабское завоевание</h3><p>Город становится крупным центром на Шёлковом пути. В 721–722 гг. его захватывают войска Халифата.</p></div>
+      <div class="timeline-item"><h3>1220 год — монгольское нашествие</h3><p>Худжанд разграблен и разрушен монгольскими войсками, но постепенно восстановлен.</p></div>
+      <div class="timeline-item"><h3>1866–1936 — в составе Российской империи и СССР</h3><p>После шестидневной осады город занят русскими войсками. В 1936–1991 гг. носил название Ленинабад.</p></div>
+      <div class="timeline-item"><h3>1991 — настоящее время</h3><p>После обретения независимости Таджикистана городу возвращено историческое имя.</p></div>
+    </div>
+  </div>
+</section>
 
-    modalClose.addEventListener('click', () => overlay.classList.remove('active'));
-    overlay.addEventListener('click', (e) => { if (e.target === overlay) overlay.classList.remove('active'); });
-    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') overlay.classList.remove('active'); });
+<!-- ДОСТОПРИМЕЧАТЕЛЬНОСТИ -->
+<section class="container" id="attractions">
+  <div class="section-head">
+    <div class="section-label">Достопримечательности</div>
+    <h2>Главные места <span>Худжанда</span></h2>
+    <p>Нажмите «Подробнее», чтобы узнать адрес, часы работы и открыть маршрут в Google Maps.</p>
+  </div>
+  <div class="cards" id="places-grid"></div>
+</section>
 
-    // Back to top
-    const backToTop = document.getElementById('backToTop');
-    window.addEventListener('scroll', () => {
-      backToTop.classList.toggle('visible', window.scrollY > 400);
-    });
-    backToTop.addEventListener('click', () => {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    });
-  </script>
+<!-- ФАКТЫ -->
+<section class="container" id="facts">
+  <div class="section-head">
+    <div class="section-label">Интересные факты</div>
+    <h2>Худжанд <span>удивительный</span></h2>
+    <p>Несколько причин, почему этот город заслуживает внимания.</p>
+  </div>
+  <div class="facts-grid">
+    <div class="fact-card"><span class="fact-icon">🏛️</span><h3>Старше Самарканда и Бухары</h3><p>Худжанд существует более 2600 лет, что делает его одним из старейших городов Центральной Азии.</p></div>
+    <div class="fact-card"><span class="fact-icon">📜</span><h3>Родина Камола Худжанди</h3><p>Здесь родился и творил выдающийся средневековый поэт Камол Худжанди, в честь которого назван парк и театр.</p></div>
+    <div class="fact-card"><span class="fact-icon">🕌</span><h3>Мечеть с редким минаретом</h3><p>Старый минарет при мечети — редкий пример аутентичного центральноазиатского зодчества с бирюзовым куполом.</p></div>
+    <div class="fact-card"><span class="fact-icon">🎭</span><h3>«Малый Петергоф»</h3><p>Дворец Арбоб называют «Малым Петергофом»: его построили в 1950-х как реплику памятника культуры в Ленинграде.</p></div>
+    <div class="fact-card"><span class="fact-icon">🍚</span><h3>Плов — объект ЮНЕСКО</h3><p>Таджикский плов входит в список Всемирного культурного наследия ЮНЕСКО, и в Худжанде его готовят по десяткам рецептов.</p></div>
+    <div class="fact-card"><span class="fact-icon">🚠</span><h3>Канатка через Сырдарью</h3><p>Канатная дорога соединяет два парка на разных берегах реки, открывая панорамные виды на город.</p></div>
+  </div>
+</section>
+
+<!-- ЛЕГЕНДЫ -->
+<section class="container" id="legends">
+  <div class="section-head">
+    <div class="section-label">Легенды</div>
+    <h2>Предания <span>древнего города</span></h2>
+  </div>
+  <div class="legend-box">
+    <h3>🌳 Легенда о Тути Калон</h3>
+    <p>В Худжанде растёт дерево <b>Тути Калон</b> — «Великий тутовник», которому, по преданию, более 500 лет. Местные жители верят, что под его кроной захоронены предки, а само дерево хранит память поколений. О нём сложено множество легенд, и оно считается одним из старейших деревьев Таджикистана.</p>
+    <h3>👑 Основание города</h3>
+    <p>Согласно древним преданиям, Худжанд был основан и управлялся легендарными иранскими героями из «Шахнаме» Фирдоуси и Авесты — Каюмарсом и Хушангом. Археологические находки подтверждают, что первые укрепления здесь появились ещё в VI–V веках до н. э.</p>
+  </div>
+</section>
+
+<!-- КУХНЯ -->
+<section class="container" id="cuisine">
+  <div class="section-head">
+    <div class="section-label">Кухня</div>
+    <h2>Что обязательно <span>попробовать</span></h2>
+    <p>Худжандская кухня — это сытные блюда, ароматные специи и вековые традиции.</p>
+  </div>
+  <div class="cuisine-grid" id="cuisine-grid"></div>
+</section>
+
+<!-- ЭКОНОМИКА -->
+<section class="container" id="economy">
+  <div class="highlight">
+    <div class="section-label">Экономика и развитие</div>
+    <h2>Город <span>рекордов</span> и масштабных проектов</h2>
+    <p>Худжанд — один из крупнейших промышленных центров Таджикистана. В 2025 году бюджет города впервые достиг 1 млрд сомони. В 2026 году открыт спортивный комплекс «Сугд-Арена» с футбольным полем на 3 000 мест.</p>
+    <div class="highlight-grid">
+      <div class="highlight-item"><strong>576,9 млн</strong><span>сомони — промышленное производство в I кв. 2026 г.</span></div>
+      <div class="highlight-item"><strong>1 173</strong><span>объекта построено и реконструировано к юбилею независимости</span></div>
+      <div class="highlight-item"><strong>36,5 млн</strong><span>сомони прямых инвестиций привлечено</span></div>
+      <div class="highlight-item"><strong>125</strong><span>предприятий-экспортёров действует в городе</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ГАЛЕРЕЯ -->
+<section class="container" id="gallery">
+  <div class="section-head">
+    <div class="section-label">Галерея</div>
+    <h2>Худжанд <span>в красках</span></h2>
+    <p>Авторские иллюстрации города — закат над Сырдарьёй, крепость, базар и горы.</p>
+  </div>
+  <div class="gallery-grid" id="gallery-grid"></div>
+</section>
+
+<!-- ПРАКТИКА -->
+<section class="container" id="practical">
+  <div class="section-head">
+    <div class="section-label">Практическая информация</div>
+    <h2>Планируем <span>поездку</span></h2>
+  </div>
+  <div class="facts-grid">
+    <div class="fact-card"><span class="fact-icon">✈️</span><h3>Как добраться</h3><p>В Худжанде есть международный аэропорт. Также можно доехать на поезде или автомобиле из Душанбе и других городов.</p></div>
+    <div class="fact-card"><span class="fact-icon">🏨</span><h3>Где остановиться</h3><p>В городе есть отели на любой бюджет — от недорогих гостевых домов до комфортабельных гостиниц в центре.</p></div>
+    <div class="fact-card"><span class="fact-icon">💰</span><h3>Бюджет</h3><p>Таджикистан — доступное направление. Обед в кафе обойдётся в 30–50 сомони, билеты в музеи — от 10 до 100 сомони.</p></div>
+    <div class="fact-card"><span class="fact-icon">🌤️</span><h3>Когда ехать</h3><p>Лучшее время для посещения — весна (апрель–май) и осень (сентябрь–октябрь), когда не слишком жарко.</p></div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <h3>Худжанд</h3>
+        <p>Древний город на Шёлковом пути, второй по величине город Таджикистана и административный центр Согдийской области.</p>
+      </div>
+      <div class="footer-meta">
+        <b style="color:#8fa3b8">Источники:</b><br>
+        НИАТ «Ховар» · Sputnik Таджикистан · Большая российская энциклопедия · данные актуальны на 2025–2026 гг.<br>
+        Все иллюстрации нарисованы в SVG и не требуют загрузки извне.
+      </div>
+    </div>
+    <div class="footer-bottom">Информационный сайт о Худжанде · Создано с уважением к истории города</div>
+  </div>
+</footer>
+
+<button class="back-to-top" id="backToTop" aria-label="Наверх">↑</button>
+
+<!-- МОДАЛЬНОЕ ОКНО -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal" id="modalContent">
+    <button class="modal-close" id="modalClose" aria-label="Закрыть">&times;</button>
+    <div class="modal-media" id="modalMedia"></div>
+    <h3 id="modalTitle"></h3>
+    <p id="modalDesc"></p>
+    <div class="modal-info" id="modalInfo"></div>
+    <div class="modal-actions" id="modalActions"></div>
+  </div>
+</div>
+
+<!-- ===== SVG-ШАБЛОНЫ (не видны на странице, используются в JS) ===== -->
+
+<template id="svg-panorama">
+<svg viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="ip_sky" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0" stop-color="#1a2a44"/>
+      <stop offset=".6" stop-color="#7a5a4a"/>
+      <stop offset="1" stop-color="#e9c46a"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#ip_sky)"/>
+  <circle cx="620" cy="360" r="100" fill="#ffd97a" opacity=".7"/>
+  <circle cx="620" cy="360" r="42" fill="#fff2c2"/>
+  <path d="M0 420 L120 320 L240 390 L380 300 L520 390 L660 320 L800 380 L800 600 L0 600 Z" fill="#1e2b45"/>
+  <path d="M0 480 L140 400 L280 470 L440 390 L600 480 L740 410 L800 440 L800 600 L0 600 Z" fill="#0d1b2a"/>
+  <path d="M0 520 Q200 500 400 520 T800 515 L800 600 L0 600 Z" fill="#0a1420"/>
+  <g fill="#050a10">
+    <rect x="80" y="460" width="90" height="60"/>
+    <rect x="95" y="445" width="14" height="15"/>
+    <rect x="120" y="445" width="14" height="15"/>
+    <rect x="145" y="445" width="14" height="15"/>
+    <path d="M230 500 Q230 470 260 470 Q290 470 290 500 Z"/>
+    <rect x="235" y="500" width="50" height="20"/>
+    <rect x="320" y="400" width="12" height="120"/>
+    <path d="M314 400 L326 380 L338 400 Z"/>
+    <rect x="360" y="450" width="40" height="70"/>
+    <rect x="410" y="430" width="35" height="90"/>
+    <rect x="455" y="465" width="45" height="55"/>
+    <rect x="510" y="440" width="30" height="80"/>
+    <rect x="550" y="470" width="50" height="50"/>
+    <rect x="610" y="445" width="35" height="75"/>
+    <rect x="655" y="465" width="55" height="55"/>
+    <rect x="720" y="440" width="30" height="80"/>
+  </g>
+  <g fill="#e9c46a" opacity=".8">
+    <rect x="105" y="470" width="6" height="7"/><rect x="125" y="470" width="6" height="7"/>
+    <rect x="105" y="485" width="6" height="7"/><rect x="125" y="485" width="6" height="7"/>
+    <rect x="420" y="445" width="5" height="6"/><rect x="433" y="445" width="5" height="6"/>
+    <rect x="420" y="465" width="5" height="6"/><rect x="433" y="465" width="5" height="6"/>
+    <rect x="620" y="460" width="5" height="6"/><rect x="635" y="460" width="5" height="6"/>
+  </g>
+</svg>
+</template>
+
+<template id="svg-fortress">
+<svg viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="ff_sky" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0" stop-color="#2d3a55"/>
+      <stop offset=".7" stop-color="#a8784c"/>
+      <stop offset="1" stop-color="#e9c46a"/>
+    </linearGradient>
+    <linearGradient id="ff_wall" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0" stop-color="#d1a878"/>
+      <stop offset="1" stop-color="#8a6a48"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#ff_sky)"/>
+  <circle cx="640" cy="220" r="55" fill="#fff2c2" opacity=".85"/>
+  <path d="M0 420 L150 330 L300 400 L460 330 L620 400 L760 350 L800 380 L800 600 L0 600 Z" fill="#1b263b"/>
+  <rect y="470" width="800" height="130" fill="#3a2a1e"/>
+  <rect y="500" width="800" height="100" fill="#2a1e15"/>
+  <!-- крепость -->
+  <rect x="140" y="280" width="520" height="220" fill="url(#ff_wall)"/>
+  <g fill="#8a6a48">
+    <rect x="140" y="255" width="28" height="25"/><rect x="188" y="255" width="28" height="25"/>
+    <rect x="236" y="255" width="28" height="25"/><rect x="284" y="255" width="28" height="25"/>
+    <rect x="488" y="255" width="28" height="25"/><rect x="536" y="255" width="28" height="25"/>
+    <rect x="584" y="255" width="28" height="25"/><rect x="632" y="255" width="28" height="25"/>
+  </g>
+  <!-- боковые башни -->
+  <rect x="140" y="220" width="80" height="280" fill="#b58a5c"/>
+  <polygon points="140,220 180,150 220,220" fill="#8a6a48"/>
+  <rect x="580" y="220" width="80" height="280" fill="#b58a5c"/>
+  <polygon points="580,220 620,150 660,220" fill="#8a6a48"/>
+  <!-- ворота -->
+  <path d="M340 500 L340 400 Q400 340 460 400 L460 500 Z" fill="#0d1b2a"/>
+  <path d="M355 500 L355 410 Q400 365 445 410 L445 500 Z" fill="#1a2638"/>
+  <!-- окна башен -->
+  <rect x="170" y="280" width="18" height="24" fill="#0d1b2a"/>
+  <rect x="612" y="280" width="18" height="24" fill="#0d1b2a"/>
+  <!-- дорога -->
+  <path d="M340 500 L460 500 L540 600 L260 600 Z" fill="#5a4433"/>
+</svg>
+</template>
+
+<template id="svg-bazaar">
+<svg viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bb_sky" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0" stop-color="#3a4a6b"/>
+      <stop offset="1" stop-color="#e9b978"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bb_sky)"/>
+  <circle cx="180" cy="160" r="50" fill="#fff2c2" opacity=".8"/>
+  <rect y="450" width="800" height="150" fill="#4a3826"/>
+  <rect y="470" width="800" height="130" fill="#3a2a1e"/>
+  <!-- арки базара -->
+  <g fill="#c49a6c">
+    <rect x="60" y="300" width="120" height="180"/>
+    <rect x="210" y="280" width="140" height="200"/>
+    <rect x="380" y="280" width="140" height="200"/>
+    <rect x="550" y="300" width="120" height="180"/>
+    <rect x="700" y="320" width="80" height="160"/>
+  </g>
+  <!-- арки-проёмы -->
+  <g fill="#0d1b2a">
+    <path d="M80 480 L80 400 Q120 360 160 400 L160 480 Z"/>
+    <path d="M235 480 L235 380 Q280 335 325 380 L325 480 Z"/>
+    <path d="M405 480 L405 380 Q450 335 495 380 L495 480 Z"/>
+    <path d="M575 480 L575 400 Q610 365 645 400 L645 480 Z"/>
+  </g>
+  <!-- купола -->
+  <path d="M210 280 Q280 200 350 280 Z" fill="#2a9d8f"/>
+  <path d="M380 280 Q450 200 520 280 Z" fill="#2a9d8f"/>
+  <path d="M60 300 Q120 240 180 300 Z" fill="#2a9d8f"/>
+  <path d="M550 300 Q610 240 670 300 Z" fill="#2a9d8f"/>
+  <!-- флажки -->
+  <g fill="#e76f51">
+    <rect x="280" y="235" width="4" height="45"/>
+    <polygon points="284,240 305,245 284,255"/>
+    <rect x="450" y="235" width="4" height="45"/>
+    <polygon points="454,240 475,245 454,255"/>
+  </g>
+  <!-- ящики с товаром -->
+  <g>
+    <rect x="100" y="500" width="40" height="30" fill="#8a5a3a"/>
+    <rect x="150" y="500" width="40" height="30" fill="#a86a3a"/>
+    <rect x="620" y="500" width="40" height="30" fill="#8a5a3a"/>
+    <rect x="670" y="500" width="40" height="30" fill="#a86a3a"/>
+  </g>
+</svg>
+</template>
+
+<template id="svg-mausoleum">
+<svg viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="mm_sky" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0" stop-color="#1c2a44"/>
+      <stop offset=".6" stop-color="#5a4a6b"/>
+      <stop offset="1" stop-color="#d4a373"/>
+    </linearGradient>
+    <linearGradient id="mm_dome" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0" stop-color="#4ecdc4"/>
+      <stop offset="1" stop-color="#2a9d8f"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#mm_sky)"/>
+  <circle cx="640" cy="200" r="45" fill="#fff2c2" opacity=".9"/>
+  <path d="M0 450 L150 380 L300 440 L460 390 L620 450 L800 400 L800 600 L0 600 Z" fill="#1b263b"/>
+  <rect y="490" width="800" height="110" fill="#2a3a52"/>
+  <!-- основное здание -->
+  <rect x="220" y="300" width="360" height="200" fill="#c9a878"/>
+  <rect x="220" y="300" width="360" height="15" fill="#a87a4c"/>
+  <!-- минарет -->
+  <rect x="580" y="180" width="40" height="320" fill="#c9a878"/>
+  <path d="M565 180 L600 130 L635 180 Z" fill="url(#mm_dome)"/>
+  <rect x="580" y="220" width="40" height="10" fill="#a87a4c"/>
+  <rect x="580" y="300" width="40" height="10" fill="#a87a4c"/>
+  <rect x="580" y="380" width="40" height="10" fill="#a87a4c"/>
+  <!-- большой купол -->
+  <path d="M240 300 Q400 180 560 300 Z" fill="url(#mm_dome)"/>
+  <rect x="240" y="295" width="320" height="12" fill="#2a9d8f"/>
+  <!-- портал -->
+  <path d="M320 500 L320 400 Q400 340 480 400 L480 500 Z" fill="#1a2a3a"/>
+  <path d="M340 500 L340 415 Q400 370 460 415 L460 500 Z" fill="#2a3a52"/>
+  <!-- узор над порталом -->
+  <g fill="#e9c46a" opacity=".8">
+    <circle cx="400" cy="385" r="6"/>
+    <circle cx="370" cy="395" r="4"/>
+    <circle cx="430" cy="395" r="4"/>
+  </g>
+  <!-- ступени -->
+  <rect x="300" y="500" width="200" height="10" fill="#a87a4c"/>
+  <rect x="280" y="510" width="240" height="10" fill="#8a6a48"/>
+</svg>
+</template>
+
+<template id="svg-park">
+<svg viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="kk_sky" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0" stop-color="#4a7bab"/>
+      <stop offset="1" stop-color="#f0d9a8"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#kk_sky)"/>
+  <circle cx="640" cy="140" r="50" fill="#fff2c2" opacity=".9"/>
+  <!-- деревья дальние -->
+  <g fill="#2a6b3a">
+    <circle cx="100" cy="380" r="60"/><circle cx="200" cy="360" r="55"/>
+    <circle cx="620" cy="370" r="60"/><circle cx="720" cy="370" r="55"/>
+  </g>
+  <g fill="#3a8b4a">
+    <circle cx="120" cy="400" r="50"/><circle cx="680" cy="390" r="52"/>
+  </g>
+  <!-- земля -->
+  <rect y="440" width="800" height="160" fill="#3a6b3a"/>
+  <rect y="470" width="800" height="130" fill="#2a5a2a"/>
+  <!-- дорожка -->
+  <path d="M300 600 Q400 500 400 440 Q400 500 500 600 Z" fill="#b8a074"/>
+  <path d="M320 600 Q400 510 400 450 Q400 510 480 600 Z" fill="#d1b98a"/>
+  <!-- фонтан -->
+  <ellipse cx="400" cy="420" rx="80" ry="20" fill="#7ac4c9"/>
+  <ellipse cx="400" cy="420" rx="60" ry="12" fill="#a8dde0"/>
+  <rect x="395" y="380" width="10" height="40" fill="#c9a878"/>
+  <circle cx="400" cy="375" r="8" fill="#c9a878"/>
+  <!-- брызги -->
+  <g fill="#7ac4c9" opacity=".7">
+    <circle cx="380" cy="360" r="4"/><circle cx="400" cy="350" r="5"/><circle cx="420" cy="360" r="4"/>
+    <circle cx="395" cy="340" r="3"/><circle cx="408" cy="342" r="3"/>
+  </g>
+  <!-- деревья крупные -->
+  <g>
+    <rect x="150" y="400" width="16" height="80" fill="#5a3a1e"/>
+    <circle cx="158" cy="370" r="55" fill="#2a7b3a"/>
+    <circle cx="130" cy="390" r="40" fill="#3a8b4a"/>
+    <circle cx="186" cy="390" r="40" fill="#3a8b4a"/>
+  </g>
+  <g>
+    <rect x="630" y="400" width="16" height="80" fill="#5a3a1e"/>
+    <circle cx="638" cy="370" r="55" fill="#2a7b3a"/>
+    <circle cx="610" cy="390" r="40" fill="#3a8b4a"/>
+    <circle cx="666" cy="390" r="40" fill="#3a8b4a"/>
+  </g>
+  <!-- лавочки -->
+  <g fill="#8a5a3a">
+    <rect x="230" y="470" width="60" height="8"/>
+    <rect x="230" y="478" width="6" height="15"/>
+    <rect x="284" y="478" width="6" height="15"/>
+    <rect x="510" y="470" width="60" height="8"/>
+    <rect x="510" y="478" width="6" height="15"/>
+    <rect x="564" y="478" width="6" height="15"/>
+  </g>
+</svg>
+</template>
+
+<template id="svg-palace">
+<svg viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="aa_sky" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0" stop-color="#5a8ab8"/>
+      <stop offset="1" stop-color="#f0d9a8"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#aa_sky)"/>
+  <circle cx="140" cy="120" r="45" fill="#fff2c2" opacity=".8"/>
+  <!-- деревья -->
+  <g fill="#2a6b3a">
+    <circle cx="80" cy="400" r="70"/><circle cx="720" cy="400" r="70"/>
+  </g>
+  <!-- земля -->
+  <rect y="460" width="800" height="140" fill="#3a6b3a"/>
+  <!-- здание -->
+  <rect x="100" y="230" width="600" height="240" fill="#efe1c0"/>
+  <rect x="100" y="230" width="600" height="20" fill="#c9b48a"/>
+  <rect x="100" y="450" width="600" height="20" fill="#c9b48a"/>
+  <!-- портик с колоннами -->
+  <rect x="250" y="200" width="300" height="30" fill="#e1d0a8"/>
+  <polygon points="250,200 400,150 550,200" fill="#c9b48a"/>
+  <!-- колонны -->
+  <g fill="#e1d0a8">
+    <rect x="260" y="230" width="20" height="220"/>
+    <rect x="320" y="230" width="20" height="220"/>
+    <rect x="380" y="230" width="20" height="220"/>
+    <rect x="440" y="230" width="20" height="220"/>
+    <rect x="500" y="230" width="20" height="220"/>
+  </g>
+  <g fill="#c9b48a">
+    <rect x="255" y="230" width="30" height="10"/>
+    <rect x="315" y="230" width="30" height="10"/>
+    <rect x="375" y="230" width="30" height="10"/>
+    <rect x="435" y="230" width="30" height="10"/>
+    <rect x="495" y="230" width="30" height="10"/>
+  </g>
+  <!-- окна -->
+  <g fill="#5a7a9a">
+    <rect x="140" y="290" width="50" height="70"/>
+    <rect x="200" y="290" width="40" height="70"/>
+    <rect x="560" y="290" width="40" height="70"/>
+    <rect x="610" y="290" width="50" height="70"/>
+    <rect x="140" y="390" width="50" height="50"/>
+    <rect x="200" y="390" width="40" height="50"/>
+    <rect x="560" y="390" width="40" height="50"/>
+    <rect x="610" y="390" width="50" height="50"/>
+  </g>
+  <!-- дверь -->
+  <path d="M370 450 L370 380 Q400 350 430 380 L430 450 Z" fill="#5a3a1e"/>
+  <!-- дорожка -->
+  <path d="M340 470 L460 470 L520 600 L280 600 Z" fill="#b8a074"/>
+</svg>
+</template>
+
+<template id="svg-monument">
+<svg viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="ss_sky" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0" stop-color="#1a2a44"/>
+      <stop offset=".55" stop-color="#7a4a3a"/>
+      <stop offset="1" stop-color="#e9c46a"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#ss_sky)"/>
+  <circle cx="620" cy="420" r="90" fill="#ffd97a" opacity=".7"/>
+  <circle cx="620" cy="420" r="40" fill="#fff2c2"/>
+  <path d="M0 450 L180 380 L360 430 L540 370 L720 440 L800 420 L800 600 L0 600 Z" fill="#1b263b"/>
+  <rect y="490" width="800" height="110" fill="#3a2a1e"/>
+  <!-- пьедестал -->
+  <rect x="320" y="420" width="160" height="90" fill="#c9a878"/>
+  <rect x="310" y="410" width="180" height="15" fill="#a87a4c"/>
+  <rect x="330" y="400" width="140" height="12" fill="#a87a4c"/>
+  <!-- статуя -->
+  <circle cx="400" cy="320" r="22" fill="#2a2a2a"/>
+  <rect x="378" y="340" width="44" height="65" fill="#2a2a2a"/>
+  <path d="M378 340 L360 380 L375 380 L390 355 Z" fill="#2a2a2a"/>
+  <path d="M422 340 L440 380 L425 380 L410 355 Z" fill="#2a2a2a"/>
+  <rect x="378" y="400" width="18" height="20" fill="#2a2a2a"/>
+  <rect x="404" y="400" width="18" height="20" fill="#2a2a2a"/>
+  <!-- посох -->
+  <rect x="440" y="300" width="5" height="120" fill="#2a2a2a"/>
+  <circle cx="442" cy="298" r="8" fill="#e9c46a"/>
+  <!-- фонари -->
+  <rect x="180" y="460" width="6" height="30" fill="#2a2a2a"/>
+  <circle cx="183" cy="458" r="8" fill="#e9c46a"/>
+  <rect x="614" y="460" width="6" height="30" fill="#2a2a2a"/>
+  <circle cx="617" cy="458" r="8" fill="#e9c46a"/>
+  <!-- скамейки -->
+  <g fill="#5a3a1e">
+    <rect x="100" y="500" width="70" height="8"/>
+    <rect x="630" y="500" width="70" height="8"/>
+  </g>
+</svg>
+</template>
+
+<template id="svg-cablecar">
+<svg viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="cc_sky" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0" stop-color="#1a3a5a"/>
+      <stop offset=".55" stop-color="#7a5a8a"/>
+      <stop offset="1" stop-color="#e9a86a"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#cc_sky)"/>
+  <circle cx="200" cy="380" r="80" fill="#ffd97a" opacity=".75"/>
+  <circle cx="200" cy="380" r="38" fill="#fff2c2"/>
+  <!-- горы -->
+  <path d="M0 400 L160 280 L320 380 L500 260 L680 380 L800 320 L800 600 L0 600 Z" fill="#1e2b45"/>
+  <path d="M0 480 L150 400 L320 470 L500 380 L680 470 L800 420 L800 600 L0 600 Z" fill="#0d1b2a"/>
+  <!-- река -->
+  <path d="M0 530 Q200 500 400 530 T800 520 L800 600 L0 600 Z" fill="#0a1c2c"/>
+  <path d="M0 560 Q200 535 400 560 T800 552 L800 600 L0 600 Z" fill="#071219"/>
+  <!-- опоры -->
+  <rect x="120" y="280" width="16" height="270" fill="#3a4a5c"/>
+  <rect x="664" y="260" width="16" height="290" fill="#3a4a5c"/>
+  <!-- трос -->
+  <path d="M128 290 Q400 340 672 270" stroke="#a8b2c1" stroke-width="3" fill="none"/>
+  <!-- гондола -->
+  <line x1="400" y1="322" x2="400" y2="360" stroke="#a8b2c1" stroke-width="3"/>
+  <rect x="370" y="360" width="60" height="45" rx="8" fill="#e9c46a"/>
+  <rect x="378" y="372" width="44" height="20" fill="#3a7a9a" opacity=".8"/>
+  <!-- отражения огней -->
+  <g fill="#e9c46a" opacity=".6">
+    <circle cx="200" cy="560" r="2"/>
+    <circle cx="260" cy="555" r="2"/>
+    <circle cx="380" cy="570" r="2"/>
+    <circle cx="500" cy="560" r="2"/>
+    <circle cx="620" cy="555" r="2"/>
+  </g>
+</svg>
+</template>
+
+<template id="svg-street">
+<svg viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="st_sky" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0" stop-color="#3a6b9a"/>
+      <stop offset="1" stop-color="#f0c898"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#st_sky)"/>
+  <circle cx="400" cy="180" r="60" fill="#fff2c2" opacity=".8"/>
+  <!-- дальние дома -->
+  <g fill="#a88359">
+    <rect x="20" y="250" width="100" height="250"/>
+    <rect x="680" y="260" width="100" height="240"/>
+  </g>
+  <!-- дома передние -->
+  <rect x="0" y="300" width="180" height="220" fill="#c9a878"/>
+  <rect x="620" y="290" width="180" height="230" fill="#c9a878"/>
+  <rect x="180" y="330" width="130" height="190" fill="#b89a6c"/>
+  <rect x="490" y="330" width="130" height="190" fill="#b89a6c"/>
+  <!-- окна -->
+  <g fill="#3a5a7a">
+    <rect x="30" y="340" width="35" height="45"/>
+    <rect x="90" y="340" width="35" height="45"/>
+    <rect x="30" y="410" width="35" height="45"/>
+    <rect x="90" y="410" width="35" height="45"/>
+    <rect x="660" y="340" width="35" height="45"/>
+    <rect x="720" y="340" width="35" height="45"/>
+    <rect x="660" y="410" width="35" height="45"/>
+    <rect x="720" y="410" width="35" height="45"/>
+    <rect x="220" y="370" width="30" height="40"/>
+    <rect x="260" y="370" width="30" height="40"/>
+    <rect x="520" y="370" width="30" height="40"/>
+    <rect x="560" y="370" width="30" height="40"/>
+  </g>
+  <!-- дверь -->
+  <path d="M340 520 L340 440 Q400 400 460 440 L460 520 Z" fill="#3a2518"/>
+  <!-- дорога -->
+  <rect y="520" width="800" height="80" fill="#4a4038"/>
+  <rect y="555" width="800" height="4" fill="#e9c46a" opacity=".7" stroke-dasharray="20 20"/>
+  <!-- деревья -->
+  <g>
+    <rect x="205" y="500" width="8" height="30" fill="#5a3a1e"/>
+    <circle cx="209" cy="480" r="30" fill="#2a7b3a"/>
+    <rect x="590" y="500" width="8" height="30" fill="#5a3a1e"/>
+    <circle cx="594" cy="480" r="30" fill="#2a7b3a"/>
+  </g>
+  <!-- фонари -->
+  <g fill="#2a2a2a">
+    <rect x="150" y="460" width="4" height="60"/>
+    <rect x="650" y="460" width="4" height="60"/>
+  </g>
+  <g fill="#e9c46a">
+    <circle cx="152" cy="458" r="7"/>
+    <circle cx="652" cy="458" r="7"/>
+  </g>
+</svg>
+</template>
+
+<template id="svg-mountains">
+<svg viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="gm_sky" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0" stop-color="#1a3a5a"/>
+      <stop offset=".6" stop-color="#8a6a8a"/>
+      <stop offset="1" stop-color="#e9c46a"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#gm_sky)"/>
+  <circle cx="400" cy="260" r="70" fill="#fff2c2" opacity=".85"/>
+  <circle cx="400" cy="260" r="90" fill="#ffd97a" opacity=".2"/>
+  <!-- горы слоями -->
+  <path d="M0 350 L140 200 L280 320 L420 180 L560 320 L700 220 L800 340 L800 600 L0 600 Z" fill="#4a5a7a"/>
+  <path d="M0 420 L120 300 L260 400 L400 280 L540 400 L680 310 L800 420 L800 600 L0 600 Z" fill="#2a3a55"/>
+  <path d="M0 500 L160 400 L320 480 L480 380 L640 480 L800 420 L800 600 L0 600 Z" fill="#1a2638"/>
+  <path d="M0 550 L200 480 L400 530 L600 480 L800 530 L800 600 L0 600 Z" fill="#0d1b2a"/>
+  <!-- снежные шапки -->
+  <path d="M140 200 L120 240 L160 240 Z" fill="#e8eef5" opacity=".9"/>
+  <path d="M420 180 L395 225 L445 225 Z" fill="#e8eef5" opacity=".9"/>
+  <path d="M700 220 L680 255 L720 255 Z" fill="#e8eef5" opacity=".9"/>
+  <!-- долина -->
+  <path d="M0 570 Q400 540 800 570 L800 600 L0 600 Z" fill="#0a1420"/>
+</svg>
+</template>
+
+<template id="svg-plov">
+<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+  <rect width="400" height="300" fill="#2a1a10"/>
+  <ellipse cx="200" cy="230" rx="140" ry="18" fill="#1a0a05"/>
+  <!-- тарелка -->
+  <ellipse cx="200" cy="200" rx="130" ry="35" fill="#e8d8b8"/>
+  <ellipse cx="200" cy="195" rx="110" ry="28" fill="#d8c8a8"/>
+  <!-- рис -->
+  <ellipse cx="200" cy="190" rx="100" ry="22" fill="#e9d59a"/>
+  <g fill="#d4a373">
+    <circle cx="160" cy="185" r="6"/>
+    <circle cx="190" cy="182" r="5"/>
+    <circle cx="220" cy="185" r="6"/>
+    <circle cx="245" cy="188" r="5"/>
+    <circle cx="175" cy="195" r="4"/>
+    <circle cx="210" cy="197" r="5"/>
+    <circle cx="235" cy="195" r="4"/>
+  </g>
+  <!-- морковь -->
+  <g fill="#e76f51">
+    <rect x="150" y="175" width="14" height="4" rx="2" transform="rotate(-20 157 177)"/>
+    <rect x="200" y="172" width="16" height="4" rx="2" transform="rotate(15 208 174)"/>
+    <rect x="235" y="180" width="14" height="4" rx="2" transform="rotate(-10 242 182)"/>
+  </g>
+  <!-- мясо -->
+  <g fill="#8a3a1a">
+    <ellipse cx="180" cy="178" rx="10" ry="6"/>
+    <ellipse cx="215" cy="180" rx="9" ry="6"/>
+    <ellipse cx="245" cy="178" rx="8" ry="5"/>
+  </g>
+  <!-- зелень -->
+  <g fill="#2a9d3a">
+    <circle cx="170" cy="192" r="3"/>
+    <circle cx="205" cy="194" r="3"/>
+    <circle cx="230" cy="191" r="3"/>
+  </g>
+</svg>
+</template>
+
+<template id="svg-manti">
+<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+  <rect width="400" height="300" fill="#2a1a10"/>
+  <!-- пароварка -->
+  <ellipse cx="200" cy="180" rx="140" ry="30" fill="#8a6a48"/>
+  <rect x="60" y="180" width="280" height="50" fill="#a87a4c"/>
+  <ellipse cx="200" cy="230" rx="140" ry="30" fill="#8a6a48"/>
+  <!-- крышка -->
+  <path d="M60 180 Q60 130 200 130 Q340 130 340 180 Z" fill="#c9a878" opacity=".3"/>
+  <!-- манты -->
+  <g fill="#f0e2c8">
+    <ellipse cx="130" cy="195" rx="30" ry="14"/>
+    <ellipse cx="200" cy="198" rx="30" ry="14"/>
+    <ellipse cx="270" cy="195" rx="30" ry="14"/>
+    <ellipse cx="165" cy="210" rx="28" ry="13"/>
+    <ellipse cx="235" cy="210" rx="28" ry="13"/>
+  </g>
+  <!-- защипы -->
+  <g fill="#d8c8a0">
+    <circle cx="115" cy="192" r="2"/>
+    <circle cx="125" cy="188" r="2"/>
+    <circle cx="135" cy="188" r="2"/>
+    <circle cx="145" cy="192" r="2"/>
+    <circle cx="185" cy="195" r="2"/>
+    <circle cx="195" cy="191" r="2"/>
+    <circle cx="205" cy="191" r="2"/>
+    <circle cx="215" cy="195" r="2"/>
+    <circle cx="255" cy="192" r="2"/>
+    <circle cx="265" cy="188" r="2"/>
+    <circle cx="275" cy="188" r="2"/>
+    <circle cx="285" cy="192" r="2"/>
+  </g>
+  <!-- пар -->
+  <g fill="#fff" opacity=".2">
+    <ellipse cx="160" cy="120" rx="20" ry="8"/>
+    <ellipse cx="220" cy="100" rx="25" ry="10"/>
+    <ellipse cx="270" cy="115" rx="18" ry="7"/>
+  </g>
+</svg>
+</template>
+
+<template id="svg-kaurdak">
+<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+  <rect width="400" height="300" fill="#2a1a10"/>
+  <ellipse cx="200" cy="230" rx="140" ry="18" fill="#1a0a05"/>
+  <!-- блюдо -->
+  <ellipse cx="200" cy="200" rx="140" ry="35" fill="#c9a878"/>
+  <ellipse cx="200" cy="195" rx="120" ry="28" fill="#8a5a2a"/>
+  <!-- куски мяса -->
+  <g fill="#5a2a10">
+    <ellipse cx="150" cy="190" rx="22" ry="16"/>
+    <ellipse cx="200" cy="185" rx="25" ry="18"/>
+    <ellipse cx="250" cy="190" rx="22" ry="16"/>
+    <ellipse cx="175" cy="205" rx="20" ry="14"/>
+    <ellipse cx="225" cy="205" rx="20" ry="14"/>
+  </g>
+  <!-- жир/блеск -->
+  <g fill="#a86040">
+    <ellipse cx="145" cy="185" rx="8" ry="5"/>
+    <ellipse cx="195" cy="180" rx="10" ry="6"/>
+    <ellipse cx="248" cy="185" rx="8" ry="5"/>
+  </g>
+  <!-- лук -->
+  <g fill="#e8d8b8">
+    <ellipse cx="180" cy="175" rx="6" ry="3"/>
+    <ellipse cx="220" cy="178" rx="6" ry="3"/>
+    <ellipse cx="160" cy="205" rx="5" ry="3"/>
+    <ellipse cx="240" cy="205" rx="5" ry="3"/>
+  </g>
+  <!-- зелень -->
+  <g fill="#2a9d3a">
+    <circle cx="200" cy="170" r="3"/>
+    <circle cx="185" cy="200" r="3"/>
+    <circle cx="215" cy="200" r="3"/>
+  </g>
+</svg>
+</template>
+
+<template id="svg-sumalak">
+<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+  <rect width="400" height="300" fill="#1a0a05"/>
+  <!-- огонь -->
+  <g fill="#e76f51" opacity=".8">
+    <path d="M170 260 Q180 230 200 250 Q215 225 230 260 Z"/>
+  </g>
+  <g fill="#e9c46a" opacity=".9">
+    <path d="M185 260 Q195 240 205 258 Q215 240 220 260 Z"/>
+  </g>
+  <!-- казан -->
+  <ellipse cx="200" cy="180" rx="120" ry="20" fill="#3a2a1a"/>
+  <rect x="80" y="180" width="240" height="70" fill="#4a3a2a"/>
+  <ellipse cx="200" cy="250" rx="120" ry="20" fill="#3a2a1a"/>
+  <!-- ручки -->
+  <path d="M80 190 Q60 200 70 220" stroke="#2a1a0a" stroke-width="5" fill="none"/>
+  <path d="M320 190 Q340 200 330 220" stroke="#2a1a0a" stroke-width="5" fill="none"/>
+  <!-- содержимое -->
+  <ellipse cx="200" cy="180" rx="100" ry="15" fill="#5a4a1a"/>
+  <ellipse cx="200" cy="178" rx="90" ry="12" fill="#6a5a2a"/>
+  <!-- пузыри -->
+  <g fill="#8a7a4a">
+    <circle cx="160" cy="175" r="4"/>
+    <circle cx="200" cy="173" r="5"/>
+    <circle cx="240" cy="175" r="4"/>
+    <circle cx="180" cy="180" r="3"/>
+    <circle cx="220" cy="180" r="3"/>
+  </g>
+  <!-- пар -->
+  <g fill="#fff" opacity=".15">
+    <ellipse cx="170" cy="130" rx="25" ry="10"/>
+    <ellipse cx="220" cy="110" rx="30" ry="12"/>
+    <ellipse cx="250" cy="140" rx="20" ry="8"/>
+  </g>
+</svg>
+</template>
+
+<template id="svg-shashlik">
+<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+  <rect width="400" height="300" fill="#1a0a05"/>
+  <!-- гриль -->
+  <rect x="40" y="200" width="320" height="30" fill="#2a1a10"/>
+  <rect x="60" y="220" width="20" height="60" fill="#1a0a05"/>
+  <rect x="320" y="220" width="20" height="60" fill="#1a0a05"/>
+  <!-- угли -->
+  <g fill="#e76f51" opacity=".7">
+    <circle cx="100" cy="205" r="4"/>
+    <circle cx="150" cy="207" r="5"/>
+    <circle cx="220" cy="205" r="4"/>
+    <circle cx="280" cy="207" r="5"/>
+    <circle cx="180" cy="207" r="4"/>
+  </g>
+  <!-- шампуры -->
+  <g stroke="#a8a8a8" stroke-width="2">
+    <line x1="60" y1="160" x2="340" y2="160"/>
+    <line x1="60" y1="180" x2="340" y2="180"/>
+  </g>
+  <!-- куски мяса -->
+  <g fill="#5a2a10">
+    <rect x="90" y="150" width="30" height="22" rx="4"/>
+    <rect x="130" y="150" width="30" height="22" rx="4"/>
+    <rect x="170" y="150" width="30" height="22" rx="4"/>
+    <rect x="210" y="150" width="30" height="22" rx="4"/>
+    <rect x="250" y="150" width="30" height="22" rx="4"/>
+    <rect x="290" y="150" width="30" height="22" rx="4"/>
+    <rect x="105" y="170" width="30" height="22" rx="4"/>
+    <rect x="145" y="170" width="30" height="22" rx="4"/>
+    <rect x="185" y="170" width="30" height="22" rx="4"/>
+    <rect x="225" y="170" width="30" height="22" rx="4"/>
+    <rect x="265" y="170" width="30" height="22" rx="4"/>
+  </g>
+  <!-- обжарка -->
+  <g fill="#a86040">
+    <rect x="95" y="152" width="8" height="4"/>
+    <rect x="135" y="152" width="8" height="4"/>
+    <rect x="175" y="152" width="8" height="4"/>
+    <rect x="215" y="152" width="8" height="4"/>
+  </g>
+  <!-- зелень сверху -->
+  <g fill="#2a9d3a">
+    <circle cx="110" cy="145" r="3"/>
+    <circle cx="200" cy="145" r="3"/>
+    <circle cx="280" cy="145" r="3"/>
+  </g>
+</svg>
+</template>
+
+<template id="svg-tea">
+<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+  <rect width="400" height="300" fill="#2a1a10"/>
+  <!-- стол -->
+  <rect y="220" width="400" height="80" fill="#3a2a1a"/>
+  <!-- пиала -->
+  <ellipse cx="140" cy="230" rx="55" ry="12" fill="#1a0a05"/>
+  <path d="M85 180 Q85 230 140 232 Q195 230 195 180 Z" fill="#e8d8b8"/>
+  <ellipse cx="140" cy="180" rx="55" ry="10" fill="#d8c8a8"/>
+  <ellipse cx="140" cy="180" rx="45" ry="7" fill="#8a5a2a"/>
+  <!-- пар от чая -->
+  <g fill="#fff" opacity=".2">
+    <ellipse cx="130" cy="150" rx="10" ry="6"/>
+    <ellipse cx="150" cy="130" rx="12" ry="6"/>
+    <ellipse cx="140" cy="110" rx="10" ry="5"/>
+  </g>
+  <!-- чайник -->
+  <ellipse cx="280" cy="230" rx="70" ry="14" fill="#1a0a05"/>
+  <path d="M220 170 Q220 235 280 235 Q340 235 340 170 L340 150 Q340 140 330 140 L230 140 Q220 140 220 150 Z" fill="#c9a878"/>
+  <path d="M340 155 Q370 160 375 190 Q370 200 355 195 L340 180 Z" fill="#c9a878"/>
+  <path d="M220 170 Q200 180 200 210 Q210 220 220 210" fill="none" stroke="#c9a878" stroke-width="10"/>
+  <ellipse cx="280" cy="140" rx="50" ry="8" fill="#a87a4c"/>
+  <circle cx="280" cy="130" r="8" fill="#8a6a48"/>
+  <!-- узор на чайнике -->
+  <g fill="#8a5a3a" opacity=".7">
+    <circle cx="255" cy="190" r="5"/>
+    <circle cx="280" cy="195" r="5"/>
+    <circle cx="305" cy="190" r="5"/>
+  </g>
+</svg>
+</template>
+
+<script>
+(function(){
+  "use strict";
+
+  // ---------- ЖИВЫЕ ЧАСЫ ХУДЖАНДА ----------
+  function updateClock(){
+    const clockEl = document.getElementById('clock');
+    if(!clockEl) return;
+    try{
+      const now = new Date();
+      const opts = { timeZone:'Asia/Dushanbe', hour:'2-digit', minute:'2-digit', second:'2-digit', day:'2-digit', month:'long', year:'numeric' };
+      const str = now.toLocaleString('ru-RU', opts);
+      clockEl.innerHTML = 'Местное время: <strong>' + str + '</strong>';
+    }catch(e){
+      clockEl.textContent = 'Местное время (UTC+5)';
+    }
+  }
+  updateClock();
+  setInterval(updateClock, 1000);
+
+  // ---------- ВНУТРЕННЯЯ ИЛЛЮСТРАЦИЯ ----------
+  const introSlot = document.getElementById('intro-svg-slot');
+  if(introSlot){
+    introSlot.innerHTML = document.getElementById('svg-street').innerHTML;
+  }
+
+  // ---------- ДАННЫЕ МЕСТ ----------
+  const places = [
+    {
+      id:'fortress', svgId:'svg-fortress',
+      name:'Худжандская крепость',
+      short:'Остатки древней цитадели VI–V вв. до н. э. После масштабной реставрации комплекс воссоздан в средневековом облике: купола, смотровые башни, ремесленные ряды и историко-краеведческий музей почти на 30 тыс. экспонатов.',
+      address:'ул. Академиков Раджабовых, 53',
+      hours:'Вт–Вс 09:00–22:00 (Пн — выходной)',
+      price:'Иностранцы: 100 сомони (≈ $11)',
+      mapsQuery:'Худжандская крепость Худжанд',
+      tag:'Историко-культурный комплекс'
+    },
+    {
+      id:'bazaar', svgId:'svg-bazaar',
+      name:'Базар Панджшанбе',
+      short:'Один из крупнейших крытых рынков Центральной Азии, ведущий историю с древности. Здесь можно найти специи, сухофрукты, изделия ремесленников и попробовать настоящий таджикский плов.',
+      address:'ул. Шарк, 3а',
+      hours:'Ежедневно, круглосуточно',
+      price:'Вход свободный',
+      mapsQuery:'Базар Панджшанбе Худжанд',
+      tag:'Торговля · Колорит'
+    },
+    {
+      id:'mausoleum', svgId:'svg-mausoleum',
+      name:'Мавзолей шейха Муслихиддина',
+      short:'Архитектурный ансамбль XIV–XIX веков, посвящённый суфийскому святому и поэту. Включает мавзолей, соборную мечеть и минарет.',
+      address:'ул. Шарк (Sharq Street)',
+      hours:'Ежедневно, круглосуточно',
+      price:'Вход свободный (пожертвования)',
+      mapsQuery:'Мавзолей шейха Муслихиддина Худжанд',
+      tag:'Духовное наследие'
+    },
+    {
+      id:'park', svgId:'svg-park',
+      name:'Парк Камоли Худжанди',
+      short:'Живописная зелёная зона на берегу Сырдарьи, названная в честь великого поэта. Фонтаны, скульптуры, прогулочные дорожки и канатная дорога через реку.',
+      address:'ул. Набиева',
+      hours:'Ежедневно 05:00–22:00',
+      price:'Вход свободный',
+      mapsQuery:'Парк Камоли Худжанди Худжанд',
+      tag:'Отдых · Природа'
+    },
+    {
+      id:'palace', svgId:'svg-palace',
+      name:'Дворец Арбоб',
+      short:'Величественное здание в стиле сталинского ампира, построенное в 1950-х годах. Бывшая штаб-квартира советского колхоза, а ныне — культурный центр и музей. Известен как «Малый Петергоф».',
+      address:'Гафуровский район (за городом)',
+      hours:'Ежедневно 09:00–18:00 (уточнять)',
+      price:'Вход платный',
+      mapsQuery:'Дворец Арбоб Таджикистан',
+      tag:'Архитектура · История'
+    },
+    {
+      id:'somoni', svgId:'svg-monument',
+      name:'Памятник Исмаилу Самани',
+      short:'Монумент в честь основателя династии Саманидов, расположенный в парке на берегу Сырдарьи. Отсюда открывается отличный вид на реку и город.',
+      address:'Парк Сомони (площадь Дусти)',
+      hours:'Круглосуточно',
+      price:'Бесплатно',
+      mapsQuery:'Памятник Исмаилу Самани Худжанд',
+      tag:'Монумент · Панорама'
+    },
+    {
+      id:'cablecar', svgId:'svg-cablecar',
+      name:'Канатная дорога',
+      short:'Канатная дорога через Сырдарью соединяет парк Камоли Худжанди и парк Сомони. Идеальное место, чтобы полюбоваться закатом и панорамой города.',
+      address:'Станция в парке Камоли Худжанди',
+      hours:'Пн–Пт 15:00–21:00, Сб–Вс 09:00–21:00',
+      price:'15 сомони (в одну сторону), 25 сомони (туда-обратно)',
+      mapsQuery:'Канатная дорога Худжанд',
+      tag:'Развлечение · Виды'
+    }
+  ];
+
+  // ---------- РЕНДЕР КАРТОЧЕК МЕСТ ----------
+  const grid = document.getElementById('places-grid');
+  places.forEach(function(place){
+    const svgHTML = document.getElementById(place.svgId).innerHTML;
+    const card = document.createElement('article');
+    card.className = 'card';
+    card.innerHTML =
+      '<div class="card-media">' + svgHTML + '</div>' +
+      '<div class="card-body">' +
+        '<h3>' + place.name + '</h3>' +
+        '<p>' + place.short + '</p>' +
+        '<span class="card-tag">' + place.tag + '</span>' +
+        '<div class="card-actions">' +
+          '<button class="btn-details" data-id="' + place.id + '">Подробнее</button>' +
+        '</div>' +
+      '</div>';
+    grid.appendChild(card);
+  });
+
+  // ---------- МОДАЛЬНОЕ ОКНО ----------
+  const overlay = document.getElementById('modalOverlay');
+  const modalMedia = document.getElementById('modalMedia');
+  const modalTitle = document.getElementById('modalTitle');
+  const modalDesc = document.getElementById('modalDesc');
+  const modalInfo = document.getElementById('modalInfo');
+  const modalActions = document.getElementById('modalActions');
+  const modalClose = document.getElementById('modalClose');
+
+  function openModal(id){
+    const place = places.find(function(p){ return p.id === id; });
+    if(!place) return;
+    modalMedia.innerHTML = document.getElementById(place.svgId).innerHTML;
+    modalTitle.textContent = place.name;
+    modalDesc.textContent = place.short;
+    modalInfo.innerHTML =
+      '<div><strong>Адрес</strong>' + place.address + '</div>' +
+      '<div><strong>Часы работы</strong>' + place.hours + '</div>' +
+      '<div><strong>Стоимость</strong>' + place.price + '</div>' +
+      '<div><strong>Тип</strong>' + place.tag + '</div>';
+    const mapsUrl = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(place.mapsQuery);
+    modalActions.innerHTML = '<a href="' + mapsUrl + '" target="_blank" rel="noopener" class="btn-map">📍 Открыть в Google Maps</a>';
+    overlay.classList.add('active');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeModal(){
+    overlay.classList.remove('active');
+    document.body.style.overflow = '';
+  }
+
+  grid.addEventListener('click', function(e){
+    const target = e.target;
+    if(target && target.classList && target.classList.contains('btn-details')){
+      openModal(target.getAttribute('data-id'));
+    }
+  });
+  modalClose.addEventListener('click', closeModal);
+  overlay.addEventListener('click', function(e){
+    if(e.target === overlay) closeModal();
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape') closeModal();
+  });
+
+  // ---------- КУХНЯ ----------
+  const dishes = [
+    { svgId:'svg-plov',     name:'Плов (Ош)',    desc:'Главное блюдо таджикской кухни: баранина, морковь, лук и зира. Существует до 200 вариантов рецепта.' },
+    { svgId:'svg-manti',    name:'Манты',        desc:'Крупные паровые пельмени с мясной начинкой. Подаются с соусом и свежей зеленью.' },
+    { svgId:'svg-kaurdak',  name:'Каурдак',      desc:'Тушёная баранина с овощами и специями — сытное и ароматное блюдо, популярное в регионе.' },
+    { svgId:'svg-sumalak',  name:'Суманак',      desc:'Традиционное блюдо Навруза из проросшей пшеницы. В Худжанде на праздник устанавливают до 100 казанов.' },
+    { svgId:'svg-shashlik', name:'Шашлык',       desc:'Мясо, маринованное в гранатовом соке, — особый вкус, который стоит попробовать в Худжанде.' },
+    { svgId:'svg-tea',      name:'Зелёный чай',  desc:'Неотъемлемая часть таджикского гостеприимства. Подаётся с сухофруктами, лепёшками и сладостями.' }
+  ];
+  const cuisineGrid = document.getElementById('cuisine-grid');
+  dishes.forEach(function(d){
+    const svgHTML = document.getElementById(d.svgId).innerHTML;
+    const card = document.createElement('div');
+    card.className = 'dish-card';
+    card.innerHTML =
+      '<div class="dish-media">' + svgHTML + '</div>' +
+      '<div class="dish-body">' +
+        '<h3>' + d.name + '</h3>' +
+        '<p>' + d.desc + '</p>' +
+      '</div>';
+    cuisineGrid.appendChild(card);
+  });
+
+  // ---------- ГАЛЕРЕЯ ----------
+  const galleryItems = [
+    { svgId:'svg-panorama',  label:'Закат над Сырдарьёй' },
+    { svgId:'svg-fortress',  label:'Худжандская крепость' },
+    { svgId:'svg-mountains', label:'Горы Моголтау' },
+    { svgId:'svg-street',    label:'Городская улица' },
+    { svgId:'svg-mausoleum', label:'Мавзолей и минарет' },
+    { svgId:'svg-cablecar',  label:'Канатка через реку' },
+    { svgId:'svg-park',      label:'Парк Камоли Худжанди' },
+    { svgId:'svg-bazaar',    label:'Базар Панджшанбе' }
+  ];
+  const galleryGrid = document.getElementById('gallery-grid');
+  galleryItems.forEach(function(g){
+    const svgHTML = document.getElementById(g.svgId).innerHTML;
+    const item = document.createElement('div');
+    item.className = 'gallery-item';
+    item.innerHTML = svgHTML + '<span>' + g.label + '</span>';
+    galleryGrid.appendChild(item);
+  });
+
+  // ---------- BACK TO TOP ----------
+  const backToTop = document.getElementById('backToTop');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 400){ backToTop.classList.add('visible'); }
+    else{ backToTop.classList.remove('visible'); }
+  });
+  backToTop.addEventListener('click', function(){
+    window.scrollTo({ top:0, behavior:'smooth' });
+  });
+
+})();
+</script>
 </body>
 </html>
